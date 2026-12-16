@@ -77,6 +77,8 @@ dependencies {
     implementation(libs.pvot.design.system.views)
     implementation(libs.pvot.core.ui)
     implementation(libs.androidx.activity.compose)
+    // recyclerview asks for a beta of viewpager2, which material brings in.
+    constraints { implementation(libs.androidx.viewpager2) }
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
 

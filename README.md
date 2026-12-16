@@ -76,7 +76,7 @@ carries an SPDX header, checked by [REUSE](https://reuse.software/). CI also run
 request:
 
 ```sh
-./gradlew spotlessCheck detekt dependencyGuard :quality:konsist:test lintDebug
+./gradlew spotlessCheck detekt dependencyGuard :quality:konsist:test testDebugUnitTest lintDebug
 ```
 
 `./gradlew spotlessApply` fixes formatting. After a deliberate dependency change, run

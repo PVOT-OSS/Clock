@@ -5,15 +5,17 @@
 
 package org.prauga.clock.alarms.ui
 
-import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
 import org.prauga.clock.alarms.data.AlarmRecord
 import org.prauga.clock.provider.Alarm
 import org.prauga.clock.provider.AlarmGroup
+import org.robolectric.RobolectricTestRunner
 
+@RunWith(RobolectricTestRunner::class)
 class AlarmListTest {
 
     private val work = AlarmGroup(id = 1, name = "Work", position = 0, collapsed = false)
@@ -85,8 +87,7 @@ class AlarmListTest {
     }
 
     private fun item(id: Long, groupId: Long = Alarm.NO_GROUP): AlarmItem {
-        lateinit var alarm: Alarm
-        InstrumentationRegistry.getInstrumentation().runOnMainSync { alarm = Alarm(7, 0) }
+        val alarm = Alarm(7, 0)
         alarm.id = id
         alarm.groupId = groupId
         alarm.enabled = true

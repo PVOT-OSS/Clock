@@ -8,13 +8,16 @@ package org.prauga.clock.provider
 import android.content.Context
 import android.content.ContextWrapper
 import android.database.sqlite.SQLiteDatabase
-import androidx.test.platform.app.InstrumentationRegistry
+import androidx.test.core.app.ApplicationProvider
 import java.io.File
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
 
+@RunWith(RobolectricTestRunner::class)
 class ClockDatabaseUpgradeTest {
 
     private lateinit var file: File
@@ -22,7 +25,7 @@ class ClockDatabaseUpgradeTest {
 
     @Before
     fun setUp() {
-        val target = InstrumentationRegistry.getInstrumentation().targetContext
+        val target = ApplicationProvider.getApplicationContext<Context>()
         file = File(target.cacheDir, "alarms-upgrade-test.db")
         SQLiteDatabase.deleteDatabase(file)
         context =

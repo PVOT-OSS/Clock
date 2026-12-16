@@ -32,19 +32,17 @@ class TimerPresetsRepository(context: Context) {
         }
     private val writes = Mutex()
 
-    val presets: Flow<List<TimerPreset>> =
-        callbackFlow {
-                val listener =
-                    SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-                        if (key == KEY_PRESETS) trySend(Unit)
-                    }
-                prefs.registerOnSharedPreferenceChangeListener(listener)
-                trySend(Unit)
-                awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
-            }
-            .conflate()
-            .map { load() }
-            .flowOn(Dispatchers.IO)
+    val presets: Flow<List<TimerPreset>> = callbackFlow {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == KEY_PRESETS) trySend(Unit)
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        trySend(Unit)
+        awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+        .conflate()
+        .map { load() }
+        .flowOn(Dispatchers.IO)
 
     suspend fun save(id: Long?, name: String, lengthMillis: Long) = update { current ->
         if (id == null) {
@@ -58,8 +56,9 @@ class TimerPresetsRepository(context: Context) {
 
     suspend fun delete(id: Long) = update { current -> current.filterNot { it.id == id } }
 
-    private suspend fun update(change: (List<TimerPreset>) -> List<TimerPreset>) =
-        writes.withLock { withContext(Dispatchers.IO) { store(change(load())) } }
+    private suspend fun update(change: (List<TimerPreset>) -> List<TimerPreset>) = writes.withLock {
+        withContext(Dispatchers.IO) { store(change(load())) }
+    }
 
     private fun load(): List<TimerPreset> {
         val json = prefs.getString(KEY_PRESETS, null) ?: return SEEDS.also(::store)

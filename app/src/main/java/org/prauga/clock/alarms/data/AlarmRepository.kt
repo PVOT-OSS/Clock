@@ -35,19 +35,18 @@ class AlarmRepository(context: Context, private val io: CoroutineDispatcher = Di
     private val app = context.applicationContext
     private val resolver = app.contentResolver
 
-    private val changes: Flow<Unit> =
-        callbackFlow {
-                val observer =
-                    object : ContentObserver(Handler(Looper.getMainLooper())) {
-                        override fun onChange(selfChange: Boolean) {
-                            trySend(Unit)
-                        }
-                    }
-                resolver.registerContentObserver(PROVIDER, true, observer)
-                trySend(Unit)
-                awaitClose { resolver.unregisterContentObserver(observer) }
+    private val changes: Flow<Unit> = callbackFlow {
+        val observer =
+            object : ContentObserver(Handler(Looper.getMainLooper())) {
+                override fun onChange(selfChange: Boolean) {
+                    trySend(Unit)
+                }
             }
-            .conflate()
+        resolver.registerContentObserver(PROVIDER, true, observer)
+        trySend(Unit)
+        awaitClose { resolver.unregisterContentObserver(observer) }
+    }
+        .conflate()
 
     val alarms: Flow<List<AlarmRecord>> = changes.map { load() }.flowOn(io)
 

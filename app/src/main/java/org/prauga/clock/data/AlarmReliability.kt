@@ -25,12 +25,11 @@ object AlarmReliability {
             context.getSystemService(NotificationManager::class.java).canUseFullScreenIntent()
 
     @JvmField
-    val openFullScreenIntentSettings =
-        View.OnClickListener { v ->
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-                openAppSetting(v.context, Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT)
-            }
+    val openFullScreenIntentSettings = View.OnClickListener { v ->
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            openAppSetting(v.context, Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT)
         }
+    }
 
     // USE_EXACT_ALARM grants this, but some ROMs still deny it.
     @JvmStatic
@@ -38,20 +37,18 @@ object AlarmReliability {
         context.getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
 
     @JvmField
-    val openExactAlarmSettings =
-        View.OnClickListener { v ->
-            openAppSetting(v.context, Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM)
-        }
+    val openExactAlarmSettings = View.OnClickListener { v ->
+        openAppSetting(v.context, Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM)
+    }
 
     @JvmStatic
     fun isBackgroundRestricted(context: Context): Boolean =
         context.getSystemService(ActivityManager::class.java).isBackgroundRestricted
 
     @JvmField
-    val openAppDetails =
-        View.OnClickListener { v ->
-            openAppSetting(v.context, Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
-        }
+    val openAppDetails = View.OnClickListener { v ->
+        openAppSetting(v.context, Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
+    }
 
     @JvmStatic
     fun isAlarmVolumeLow(context: Context): Boolean {
@@ -61,12 +58,11 @@ object AlarmReliability {
     }
 
     @JvmField
-    val increaseAlarmVolume =
-        View.OnClickListener { v ->
-            val audio = v.context.getSystemService(AudioManager::class.java)
-            val index = Math.round(audio.getStreamMaxVolume(AudioManager.STREAM_ALARM) * 11f / 16f)
-            audio.setStreamVolume(AudioManager.STREAM_ALARM, index, AudioManager.FLAG_SHOW_UI)
-        }
+    val increaseAlarmVolume = View.OnClickListener { v ->
+        val audio = v.context.getSystemService(AudioManager::class.java)
+        val index = Math.round(audio.getStreamMaxVolume(AudioManager.STREAM_ALARM) * 11f / 16f)
+        audio.setStreamVolume(AudioManager.STREAM_ALARM, index, AudioManager.FLAG_SHOW_UI)
+    }
 
     private fun openAppSetting(context: Context, action: String) {
         val intent =

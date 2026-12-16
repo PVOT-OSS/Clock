@@ -33,18 +33,16 @@ class StopwatchSessionsRepository(
     }
     private val writes = Mutex()
 
-    val sessions: Flow<List<StopwatchSession>> =
-        callbackFlow {
-                val listener =
-                    SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-                        if (key == KEY) trySend(Unit)
-                    }
-                prefs.registerOnSharedPreferenceChangeListener(listener)
-                send(Unit)
-                awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
-            }
-            .map { read() }
-            .flowOn(io)
+    val sessions: Flow<List<StopwatchSession>> = callbackFlow {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+            if (key == KEY) trySend(Unit)
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        send(Unit)
+        awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+        .map { read() }
+        .flowOn(io)
 
     suspend fun save(session: StopwatchSession) = update { listOf(session) + it }
 

@@ -70,15 +70,14 @@ class SettingsViewModel(private val repository: SettingsRepository, private val 
 
     private fun previewAlarm() {
         if (preview?.isActive == true) return
-        preview =
-            viewModelScope.launch {
-                repository.startAlarmPreview(model.defaultAlarmRingtoneUri)
-                try {
-                    delay(PREVIEW_MILLIS)
-                } finally {
-                    repository.stopAlarmPreview()
-                }
+        preview = viewModelScope.launch {
+            repository.startAlarmPreview(model.defaultAlarmRingtoneUri)
+            try {
+                delay(PREVIEW_MILLIS)
+            } finally {
+                repository.stopAlarmPreview()
             }
+        }
     }
 
     private companion object {

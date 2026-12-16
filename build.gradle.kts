@@ -6,6 +6,48 @@
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.compose) apply false
+    alias(libs.plugins.spotless)
+}
+
+val generated = listOf("**/build/**", "**/dependencies/**", ".*/**", "PvotLib/**", "app/release/**")
+
+spotless {
+    val ktfmtVersion = libs.versions.ktfmt.get()
+    kotlin {
+        target("**/*.kt")
+        targetExclude(generated)
+        ktfmt(ktfmtVersion).kotlinlangStyle()
+    }
+    kotlinGradle {
+        target("**/*.gradle.kts")
+        targetExclude(generated)
+        ktfmt(ktfmtVersion).kotlinlangStyle()
+    }
+    format("misc") {
+        target(
+            "**/*.java",
+            "**/*.md",
+            "**/*.pro",
+            "**/*.properties",
+            "**/*.toml",
+            "**/*.txt",
+            "**/*.xml",
+            "**/*.yml",
+            ".github/**/*.yml",
+            ".editorconfig",
+            ".gitignore",
+        )
+        targetExclude(
+            generated - ".*/**" +
+                ".gradle/**" +
+                ".idea/**" +
+                ".claude/**" +
+                "local.properties" +
+                "app/lint-baseline.xml"
+        )
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
 }
 
 ext {

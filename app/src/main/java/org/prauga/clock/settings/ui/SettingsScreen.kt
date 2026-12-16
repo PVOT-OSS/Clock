@@ -217,18 +217,17 @@ private fun SettingsBody(
         scope: PvotListGroupScope,
         enabled: Boolean = true,
         summary: String? = null,
-    ) =
-        scope.item {
-            PvotPreferenceRow(
-                title = stringResource(title),
-                value = summary ?: entry(this),
-                enabled = enabled,
-                onClick = {
-                    open = this
-                    shown = this
-                },
-            )
-        }
+    ) = scope.item {
+        PvotPreferenceRow(
+            title = stringResource(title),
+            value = summary ?: entry(this),
+            enabled = enabled,
+            onClick = {
+                open = this
+                shown = this
+            },
+        )
+    }
     val autoHome = content.boolean(KEY_AUTO_HOME_CLOCK, true)
 
     PvotSubScreen(stringResource(R.string.settings), onBack) {

@@ -123,18 +123,17 @@ fun ClockApp(timerSetupRequests: Int, createAlarmRequests: Int, shownAlarm: Long
     }
     val actions = remember { TabActionSlot() }
     val action = actions.action
-    val tabs =
-        NAV_TABS.mapIndexed { index, item ->
-            if (index == selected && action != null) {
-                item.copy(
-                    expandedIconRes = action.icon,
-                    expandedLabelRes = action.label,
-                    contentDescriptionRes = action.label,
-                )
-            } else {
-                item
-            }
+    val tabs = NAV_TABS.mapIndexed { index, item ->
+        if (index == selected && action != null) {
+            item.copy(
+                expandedIconRes = action.icon,
+                expandedLabelRes = action.label,
+                contentDescriptionRes = action.label,
+            )
+        } else {
+            item
         }
+    }
 
     val short = rememberPvotWindowLayout().height == PvotWindowHeight.Compact
     val navSizes = LocalPvotNavBarSizes.current

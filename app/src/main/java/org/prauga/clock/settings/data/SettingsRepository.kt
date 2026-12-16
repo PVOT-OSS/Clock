@@ -32,33 +32,30 @@ class SettingsRepository(context: Context) {
     private val prefs = settingsPrefs(app)
     private val audio = app.getSystemService(AudioManager::class.java)
 
-    val preferences: Flow<Map<String, Any?>> =
-        callbackFlow {
-                val listener =
-                    SharedPreferences.OnSharedPreferenceChangeListener { p, _ -> trySend(p.all) }
-                prefs.registerOnSharedPreferenceChangeListener(listener)
-                trySend(prefs.all)
-                awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
-            }
-            .conflate()
+    val preferences: Flow<Map<String, Any?>> = callbackFlow {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { p, _ -> trySend(p.all) }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        trySend(prefs.all)
+        awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+        .conflate()
 
-    val alarmVolume: Flow<AlarmVolume> =
-        callbackFlow {
-                val observer =
-                    object : ContentObserver(Handler(Looper.getMainLooper())) {
-                        override fun onChange(selfChange: Boolean) {
-                            trySend(currentVolume())
-                        }
-                    }
-                app.contentResolver.registerContentObserver(
-                    Settings.System.CONTENT_URI,
-                    true,
-                    observer,
-                )
-                trySend(currentVolume())
-                awaitClose { app.contentResolver.unregisterContentObserver(observer) }
+    val alarmVolume: Flow<AlarmVolume> = callbackFlow {
+        val observer =
+            object : ContentObserver(Handler(Looper.getMainLooper())) {
+                override fun onChange(selfChange: Boolean) {
+                    trySend(currentVolume())
+                }
             }
-            .conflate()
+        app.contentResolver.registerContentObserver(
+            Settings.System.CONTENT_URI,
+            true,
+            observer,
+        )
+        trySend(currentVolume())
+        awaitClose { app.contentResolver.unregisterContentObserver(observer) }
+    }
+        .conflate()
 
     val hasMotionSensor: Boolean
         get() =

@@ -32,3 +32,5 @@ includeBuild("PvotLib") {
 }
 
 include(":app")
+
+include(":quality:konsist")

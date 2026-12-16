@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.text.format.DateUtils
 import androidx.core.content.edit
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
@@ -24,7 +25,10 @@ import org.json.JSONException
 import org.json.JSONObject
 import org.prauga.clock.LogUtils
 
-class TimerPresetsRepository(context: Context) {
+class TimerPresetsRepository(
+    context: Context,
+    private val io: CoroutineDispatcher = Dispatchers.IO,
+) {
 
     private val prefs: SharedPreferences =
         context.applicationContext.createDeviceProtectedStorageContext().let {
@@ -42,7 +46,7 @@ class TimerPresetsRepository(context: Context) {
     }
         .conflate()
         .map { load() }
-        .flowOn(Dispatchers.IO)
+        .flowOn(io)
 
     suspend fun save(id: Long?, name: String, lengthMillis: Long) = update { current ->
         if (id == null) {
@@ -57,7 +61,7 @@ class TimerPresetsRepository(context: Context) {
     suspend fun delete(id: Long) = update { current -> current.filterNot { it.id == id } }
 
     private suspend fun update(change: (List<TimerPreset>) -> List<TimerPreset>) = writes.withLock {
-        withContext(Dispatchers.IO) { store(change(load())) }
+        withContext(io) { store(change(load())) }
     }
 
     private fun load(): List<TimerPreset> {

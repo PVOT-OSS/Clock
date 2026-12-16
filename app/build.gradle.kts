@@ -39,6 +39,7 @@ android {
         debug { applicationIdSuffix = ".dev" }
         release {
             isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles("proguard-rules.pro")
         }
     }

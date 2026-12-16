@@ -443,9 +443,7 @@ public final class AlarmInstance implements ClockContract.InstancesColumns {
                 ", mDay=" + mDay +
                 ", mHour=" + mHour +
                 ", mMinute=" + mMinute +
-                ", mLabel=" + mLabel +
                 ", mVibrate=" + mVibrate +
-                ", mRingtone=" + mRingtone +
                 ", mAlarmId=" + mAlarmId +
                 ", mAlarmState=" + mAlarmState +
                 ", mIncreasingVolume=" + mIncreasingVolume +

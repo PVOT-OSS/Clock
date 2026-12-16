@@ -517,14 +517,12 @@ public final class Alarm implements Parcelable, ClockContract.AlarmsColumns {
     @Override
     public String toString() {
         return "Alarm{" +
-                "alert=" + alert +
-                ", id=" + id +
+                "id=" + id +
                 ", enabled=" + enabled +
                 ", hour=" + hour +
                 ", minutes=" + minutes +
                 ", daysOfWeek=" + daysOfWeek +
                 ", vibrate=" + vibrate +
-                ", label='" + label + '\'' +
                 ", deleteAfterUse=" + deleteAfterUse +
                 ", increasingVolume=" + increasingVolume +
                 ", scheduledDate=" + scheduledDate +

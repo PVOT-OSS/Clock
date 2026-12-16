@@ -22,7 +22,6 @@ import static androidx.core.app.NotificationManagerCompat.IMPORTANCE_HIGH;
 import android.app.NotificationChannel;
 import android.content.Context;
 import android.util.ArraySet;
-import android.util.Log;
 
 import androidx.core.app.NotificationManagerCompat;
 
@@ -31,8 +30,6 @@ import java.util.Map;
 import java.util.Set;
 
 public class NotificationUtils {
-
-    private static final String TAG = NotificationUtils.class.getSimpleName();
 
     /**
      * Notification channel containing all missed alarm notifications.
@@ -107,7 +104,7 @@ public class NotificationUtils {
 
     public static void createChannel(Context context, String id) {
         if (!CHANNEL_PROPS.containsKey(id)) {
-            Log.e(TAG, "Invalid channel requested: " + id);
+            LogUtils.e("Invalid channel requested: " + id);
             return;
         }
 

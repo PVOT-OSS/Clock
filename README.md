@@ -72,8 +72,16 @@ Bug reports and pull requests are welcome on
 reproduce it, the app version and your device and Android version.
 
 Sign off your commits (`git commit -s`, [DCO](https://developercertificate.org/)). Every file
-carries an SPDX header; CI runs [REUSE](https://reuse.software/) and
-[pre-commit](https://pre-commit.com/) checks on each pull request.
+carries an SPDX header, checked by [REUSE](https://reuse.software/). CI also runs these on each pull
+request:
+
+```sh
+./gradlew spotlessCheck detekt dependencyGuard :quality:konsist:test lintDebug
+```
+
+`./gradlew spotlessApply` fixes formatting. After a deliberate dependency change, run
+`./gradlew dependencyGuardBaseline` and commit the result. `detekt-baseline.xml` holds findings from
+before detekt was added: fix them and shorten it, never add to it.
 
 ## Credits
 

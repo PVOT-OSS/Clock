@@ -25,18 +25,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.unit.Dp
 import com.prauga.pvot.designsystem.components.list.PvotListRowDefaults
 import com.prauga.pvot.designsystem.theme.PvotSpacing
-import org.prauga.clock.data.DataModel
 import org.prauga.clock.data.Weekdays
 import org.prauga.clock.uidata.UiDataModel
 
 @Composable
-fun WeekdayButtons(days: Weekdays, onChange: (Int, Boolean) -> Unit) {
-    val order = DataModel.getDataModel().weekdayOrder.calendarDays
+fun WeekdayButtons(days: Weekdays, order: Weekdays.Order, onChange: (Int, Boolean) -> Unit) {
     Row(
         modifier = Modifier.fillMaxWidth().padding(vertical = PvotSpacing.M),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        for (day in order) {
+        for (day in order.calendarDays) {
             val on = days.isBitOn(day)
             Box(
                 contentAlignment = Alignment.Center,

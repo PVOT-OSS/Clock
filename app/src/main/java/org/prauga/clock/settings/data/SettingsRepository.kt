@@ -22,9 +22,13 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.conflate
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import org.prauga.clock.RingtonePreviewKlaxon
 import org.prauga.clock.alarms.AlarmsOff
 import org.prauga.clock.alarms.Sunrise
+import org.prauga.clock.data.DataModel
+import org.prauga.clock.data.Weekdays
 
 class SettingsRepository(context: Context) {
 
@@ -39,6 +43,9 @@ class SettingsRepository(context: Context) {
         awaitClose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
     }
         .conflate()
+
+    val weekdayOrder: Flow<Weekdays.Order> =
+        preferences.map { DataModel.getDataModel().weekdayOrder }.distinctUntilChanged()
 
     val alarmVolume: Flow<AlarmVolume> = callbackFlow {
         val observer =

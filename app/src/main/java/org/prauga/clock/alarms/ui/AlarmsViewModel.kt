@@ -15,13 +15,25 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import org.prauga.clock.alarms.data.AlarmRepository
 import org.prauga.clock.provider.Alarm
+import org.prauga.clock.settings.data.SettingsRepository
 
-class AlarmsViewModel(private val repository: AlarmRepository) : ViewModel() {
+class AlarmsViewModel(
+    private val repository: AlarmRepository,
+    settings: SettingsRepository,
+) : ViewModel() {
 
     val state: StateFlow<UiState<AlarmsContent>> =
-        combine(repository.alarms, repository.groups) { records, groups ->
+        combine(repository.alarms, repository.groups, settings.weekdayOrder) {
+                records,
+                groups,
+                order ->
                 val content =
-                    alarmsContent(records.map(::AlarmItem), groups, repository.wakeUpAlarmId())
+                    alarmsContent(
+                        records.map(::AlarmItem),
+                        groups,
+                        repository.wakeUpAlarmId(),
+                        order,
+                    )
                 UiState.Success(content) as UiState<AlarmsContent>
             }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT), UiState.Loading)

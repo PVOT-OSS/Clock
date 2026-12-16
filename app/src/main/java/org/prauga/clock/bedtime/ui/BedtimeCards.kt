@@ -46,7 +46,6 @@ import org.prauga.clock.R
 import org.prauga.clock.bedtime.data.BedtimeSnapshot
 import org.prauga.clock.common.WeekdayButtons
 import org.prauga.clock.common.formatTime
-import org.prauga.clock.data.DataModel
 import org.prauga.clock.data.Weekdays
 
 private val SLEEP_LENGTHS = listOf(15, 30, 60)
@@ -69,8 +68,12 @@ fun LazyListScope.bedtimeCards(
     actions: BedtimeCardActions,
 ) {
     val bedtime = content.bedtime
-    item(key = "schedule") { ScheduleGroup(bedtime, onEvent, actions.onPickReminder) }
-    item(key = "wakeup") { WakeUpGroup(bedtime, onEvent, actions.onChooseWakeUp) }
+    item(key = "schedule") {
+        ScheduleGroup(bedtime, content.weekdayOrder, onEvent, actions.onPickReminder)
+    }
+    item(key = "wakeup") {
+        WakeUpGroup(bedtime, content.weekdayOrder, onEvent, actions.onChooseWakeUp)
+    }
     item(key = "mode") { ModeGroup(bedtime, onEvent) }
     item(key = "sounds") { SleepSoundsGroup(bedtime, onEvent) }
     item(key = "tomorrow") { TomorrowGroup(content.tomorrow, onEvent) }
@@ -106,6 +109,7 @@ private fun IntroCard(onStart: () -> Unit) {
 @Composable
 private fun ScheduleGroup(
     bedtime: BedtimeSnapshot,
+    order: Weekdays.Order,
     onEvent: (BedtimeEvent) -> Unit,
     onPickReminder: () -> Unit,
 ) {
@@ -121,7 +125,7 @@ private fun ScheduleGroup(
         }
         item {
             Column(Modifier.padding(horizontal = PvotSpacing.L)) {
-                WeekdayButtons(Weekdays.fromBits(bedtime.days)) { day, on ->
+                WeekdayButtons(Weekdays.fromBits(bedtime.days), order) { day, on ->
                     onEvent(BedtimeEvent.SetDay(day, on))
                 }
             }
@@ -142,6 +146,7 @@ private fun ScheduleGroup(
 @Composable
 private fun WakeUpGroup(
     bedtime: BedtimeSnapshot,
+    order: Weekdays.Order,
     onEvent: (BedtimeEvent) -> Unit,
     onChoose: () -> Unit,
 ) {
@@ -157,7 +162,7 @@ private fun WakeUpGroup(
                     onCheckedChange = { onEvent(BedtimeEvent.SetWakeUpEnabled(it)) },
                     summary =
                         if (days.isRepeating) {
-                            days.toString(context, DataModel.getDataModel().weekdayOrder)
+                            days.toString(context, order)
                         } else {
                             stringResource(R.string.wakeup_once)
                         },

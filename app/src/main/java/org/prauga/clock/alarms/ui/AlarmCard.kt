@@ -38,7 +38,7 @@ import org.prauga.clock.R
 import org.prauga.clock.Utils
 import org.prauga.clock.alarms.AlarmDatePicker
 import org.prauga.clock.common.formatTime
-import org.prauga.clock.data.DataModel
+import org.prauga.clock.data.Weekdays
 import org.prauga.clock.provider.Alarm
 import org.prauga.clock.provider.AlarmInstance
 
@@ -47,6 +47,7 @@ private val SelectedBorderWidth = 2.dp
 @Composable
 fun AlarmCard(
     item: AlarmItem,
+    weekdayOrder: Weekdays.Order,
     large: Boolean,
     selected: Boolean,
     onClick: () -> Unit,
@@ -90,7 +91,7 @@ fun AlarmCard(
                 )
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        text = summary(context, alarm),
+                        text = summary(context, alarm, weekdayOrder),
                         style =
                             if (large) MaterialTheme.typography.bodyMedium
                             else MaterialTheme.typography.bodySmall,
@@ -110,12 +111,12 @@ fun AlarmCard(
     }
 }
 
-private fun summary(context: Context, alarm: Alarm): String {
+private fun summary(context: Context, alarm: Alarm, order: Weekdays.Order): String {
     AlarmDatePicker.summary(context, alarm, Calendar.getInstance())?.let {
         return it
     }
     if (alarm.daysOfWeek.isRepeating) {
-        return alarm.daysOfWeek.toString(context, DataModel.getDataModel().weekdayOrder)
+        return alarm.daysOfWeek.toString(context, order)
     }
     val silent = alarm.alert == Utils.RINGTONE_SILENT
     val day =

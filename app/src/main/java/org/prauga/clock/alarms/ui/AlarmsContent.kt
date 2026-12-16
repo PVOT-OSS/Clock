@@ -5,6 +5,7 @@
 
 package org.prauga.clock.alarms.ui
 
+import org.prauga.clock.data.Weekdays
 import org.prauga.clock.provider.AlarmGroup
 
 data class AlarmGroupSection(val group: AlarmGroup, val alarms: List<AlarmItem>) {
@@ -19,6 +20,7 @@ data class AlarmsContent(
     val wakeUp: AlarmItem?,
     val groups: List<AlarmGroupSection>,
     val others: List<AlarmItem>,
+    val weekdayOrder: Weekdays.Order,
 ) {
     val isEmpty: Boolean
         get() = wakeUp == null && groups.isEmpty() && others.isEmpty()
@@ -27,7 +29,12 @@ data class AlarmsContent(
         get() = listOfNotNull(wakeUp) + groups.flatMap { it.alarms } + others
 }
 
-fun alarmsContent(items: List<AlarmItem>, groups: List<AlarmGroup>, wakeUpId: Long): AlarmsContent {
+fun alarmsContent(
+    items: List<AlarmItem>,
+    groups: List<AlarmGroup>,
+    wakeUpId: Long,
+    weekdayOrder: Weekdays.Order,
+): AlarmsContent {
     val groupIds = groups.mapTo(HashSet()) { it.id }
     val listed = items.filter { it.id != wakeUpId }
     return AlarmsContent(
@@ -37,5 +44,6 @@ fun alarmsContent(items: List<AlarmItem>, groups: List<AlarmGroup>, wakeUpId: Lo
                 AlarmGroupSection(group, listed.filter { it.groupId == group.id })
             },
         others = listed.filter { it.groupId !in groupIds },
+        weekdayOrder = weekdayOrder,
     )
 }

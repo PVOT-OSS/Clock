@@ -24,10 +24,12 @@ import org.prauga.clock.data.DataModel
 import org.prauga.clock.data.Weekdays
 import org.prauga.clock.provider.Alarm
 import org.prauga.clock.provider.AlarmDates
+import org.prauga.clock.settings.data.SettingsRepository
 
 class AlarmEditorViewModel(
     private val repository: AlarmRepository,
     private val model: DataModel,
+    settings: SettingsRepository,
     alarmId: Long,
 ) : ViewModel() {
 
@@ -39,11 +41,12 @@ class AlarmEditorViewModel(
     val effect: Flow<AlarmEditorEffect> = effects.receiveAsFlow()
 
     val state: StateFlow<UiState<AlarmEditorState>> =
-        combine(draft, repository.alarms, repository.groups, wakeUpId) {
+        combine(draft, repository.alarms, repository.groups, wakeUpId, settings.weekdayOrder) {
                 draft,
                 records,
                 groups,
-                wakeUpId ->
+                wakeUpId,
+                weekdayOrder ->
                 if (draft == null) {
                     UiState.Loading
                 } else {
@@ -59,6 +62,7 @@ class AlarmEditorViewModel(
                             current.toAlarm(),
                             groups,
                             !current.isNew && current.id == wakeUpId,
+                            weekdayOrder,
                         )
                     )
                 }

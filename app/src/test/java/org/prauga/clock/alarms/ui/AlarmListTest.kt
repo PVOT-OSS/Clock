@@ -11,6 +11,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.prauga.clock.alarms.data.AlarmRecord
+import org.prauga.clock.data.Weekdays
 import org.prauga.clock.provider.Alarm
 import org.prauga.clock.provider.AlarmGroup
 import org.robolectric.RobolectricTestRunner
@@ -25,7 +26,7 @@ class AlarmListTest {
     fun wakeUpAlarmStaysOutOfItsGroup() {
         val items = listOf(item(10, work.id), item(11, work.id))
 
-        val content = alarmsContent(items, listOf(work), wakeUpId = 10)
+        val content = content(items, listOf(work), wakeUpId = 10)
 
         assertEquals(10L, content.wakeUp?.id)
         assertEquals(listOf(11L), content.groups.single().alarms.map { it.id })
@@ -34,7 +35,7 @@ class AlarmListTest {
 
     @Test
     fun alarmOfAMissingGroupGoesToOthers() {
-        val content = alarmsContent(listOf(item(20, groupId = 99)), listOf(work), Alarm.INVALID_ID)
+        val content = content(listOf(item(20, groupId = 99)), listOf(work), Alarm.INVALID_ID)
 
         assertEquals(listOf(20L), content.others.map { it.id })
         assertTrue(content.groups.single().alarms.isEmpty())
@@ -42,7 +43,7 @@ class AlarmListTest {
 
     @Test
     fun groupsKeepTheirOrderAndEmptyOnesStay() {
-        val content = alarmsContent(listOf(item(30, gym.id)), listOf(work, gym), Alarm.INVALID_ID)
+        val content = content(listOf(item(30, gym.id)), listOf(work, gym), Alarm.INVALID_ID)
 
         assertEquals(listOf("Work", "Gym"), content.groups.map { it.group.name })
         assertEquals(0, content.groups[0].alarms.size)
@@ -52,7 +53,7 @@ class AlarmListTest {
     @Test
     fun entriesHideCollapsedAlarmsAndTitleOthersOnlyBesideGroups() {
         val content =
-            alarmsContent(
+            content(
                 listOf(item(40, work.id), item(41, work.id), item(42, work.id), item(43, gym.id)) +
                     listOf(item(44), item(45)),
                 listOf(work, gym),
@@ -78,13 +79,16 @@ class AlarmListTest {
 
     @Test
     fun plainListHasNoTitles() {
-        val content = alarmsContent(listOf(item(50), item(51)), emptyList(), Alarm.INVALID_ID)
+        val content = content(listOf(item(50), item(51)), emptyList(), Alarm.INVALID_ID)
 
         val entries = alarmListEntries(content, columns = 1)
 
         assertTrue(entries.all { it is AlarmListEntry.Cards })
         assertNull(content.wakeUp)
     }
+
+    private fun content(items: List<AlarmItem>, groups: List<AlarmGroup>, wakeUpId: Long) =
+        alarmsContent(items, groups, wakeUpId, Weekdays.Order.MON_TO_SUN)
 
     private fun item(id: Long, groupId: Long = Alarm.NO_GROUP): AlarmItem {
         val alarm = Alarm(7, 0)

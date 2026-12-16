@@ -11,12 +11,17 @@ import com.prauga.pvot.coreui.UiState
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.prauga.clock.bedtime.BedtimeSettings
 import org.prauga.clock.bedtime.data.BedtimeRepository
 import org.prauga.clock.bedtime.data.WakeUpAlarm
+import org.prauga.clock.settings.data.SettingsRepository
 
-class BedtimeViewModel(private val repository: BedtimeRepository) : ViewModel() {
+class BedtimeViewModel(
+    private val repository: BedtimeRepository,
+    private val settings: SettingsRepository,
+) : ViewModel() {
 
     private val content = MutableStateFlow<UiState<BedtimeContent>>(UiState.Loading)
     val state: StateFlow<UiState<BedtimeContent>> = content.asStateFlow()
@@ -123,7 +128,15 @@ class BedtimeViewModel(private val repository: BedtimeRepository) : ViewModel() 
     }
 
     private suspend fun publish() {
-        content.value = UiState.Success(BedtimeContent(repository.load(), wakeUpChoices, tomorrow))
+        content.value =
+            UiState.Success(
+                BedtimeContent(
+                    repository.load(),
+                    wakeUpChoices,
+                    tomorrow,
+                    settings.weekdayOrder.first(),
+                )
+            )
     }
 
     private fun current(): BedtimeContent? = (content.value as? UiState.Success)?.data

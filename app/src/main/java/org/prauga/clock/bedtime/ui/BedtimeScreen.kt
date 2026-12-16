@@ -46,8 +46,8 @@ import org.prauga.clock.bedtime.data.BedtimeRepository
 import org.prauga.clock.bedtime.data.WakeUpAlarm
 import org.prauga.clock.common.formatTime
 import org.prauga.clock.common.screenPadding
-import org.prauga.clock.data.DataModel
 import org.prauga.clock.data.Weekdays
+import org.prauga.clock.settings.data.SettingsRepository
 
 private val REMINDERS = listOf(0, 15, 30, 45, 60)
 
@@ -69,7 +69,12 @@ fun BedtimeScreen(
 @Composable
 private fun bedtimeViewModel(): BedtimeViewModel {
     val context = LocalContext.current.applicationContext
-    return viewModel { BedtimeViewModel(BedtimeRepository(context, AlarmRepository(context))) }
+    return viewModel {
+        BedtimeViewModel(
+            BedtimeRepository(context, AlarmRepository(context)),
+            SettingsRepository(context),
+        )
+    }
 }
 
 @Composable
@@ -219,6 +224,7 @@ private fun BedtimeBody(
     WakeUpChooser(
         visible = pickWakeUp,
         choices = content.wakeUpChoices,
+        order = content.weekdayOrder,
         onEvent = onEvent,
         onDone = { pickWakeUp = false },
     )
@@ -228,12 +234,12 @@ private fun BedtimeBody(
 private fun WakeUpChooser(
     visible: Boolean,
     choices: List<WakeUpAlarm>?,
+    order: Weekdays.Order,
     onEvent: (BedtimeEvent) -> Unit,
     onDone: () -> Unit,
 ) {
     val context = LocalContext.current
     val wakeUpTitle = stringResource(R.string.wakeup_title)
-    val order = DataModel.getDataModel().weekdayOrder
     PvotDialog(
         visible = visible && choices != null,
         onDismissRequest = onDone,

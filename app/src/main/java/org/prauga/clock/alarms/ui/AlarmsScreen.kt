@@ -54,6 +54,7 @@ import org.prauga.clock.alarms.data.AlarmRepository
 import org.prauga.clock.common.ScreenAction
 import org.prauga.clock.common.screenPadding
 import org.prauga.clock.provider.Alarm
+import org.prauga.clock.settings.data.SettingsRepository
 
 @Composable
 fun AlarmsScreen(
@@ -222,6 +223,7 @@ private fun AlarmList(
                     @Composable { item: AlarmItem, large: Boolean, modifier: Modifier ->
                         AlarmCard(
                             item = item,
+                            weekdayOrder = alarms.weekdayOrder,
                             large = large,
                             selected = item.id == selected,
                             onClick = { onOpen(item.id) },
@@ -291,7 +293,7 @@ internal fun SectionTitle(text: String) {
 @Composable
 private fun alarmsViewModel(): AlarmsViewModel {
     val context = LocalContext.current.applicationContext
-    return viewModel { AlarmsViewModel(AlarmRepository(context)) }
+    return viewModel { AlarmsViewModel(AlarmRepository(context), SettingsRepository(context)) }
 }
 
 private val CardMinWidth = 160.dp

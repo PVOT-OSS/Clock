@@ -69,6 +69,7 @@ import org.prauga.clock.data.DataModel
 import org.prauga.clock.data.Weekdays
 import org.prauga.clock.provider.Alarm
 import org.prauga.clock.ringtone.RingtonePickerActivity
+import org.prauga.clock.settings.data.SettingsRepository
 
 @Composable
 fun AlarmEditorScreen(alarmId: Long, onClose: () -> Unit) {
@@ -173,7 +174,7 @@ private fun LazyListScope.alarmEditorItems(
     }
     item(key = "repeat") {
         Section(stringResource(R.string.alarm_editor_repeat)) {
-            WeekdayButtons(Weekdays.fromBits(draft.days)) { day, on ->
+            WeekdayButtons(Weekdays.fromBits(draft.days), content.weekdayOrder) { day, on ->
                 onEvent(AlarmEditorEvent.SetDay(day, on))
             }
         }
@@ -392,6 +393,11 @@ private fun SettingsGroup(content: AlarmEditorState, onEvent: (AlarmEditorEvent)
 private fun alarmEditorViewModel(alarmId: Long, key: String?): AlarmEditorViewModel {
     val context = LocalContext.current.applicationContext
     return viewModel(key = key) {
-        AlarmEditorViewModel(AlarmRepository(context), DataModel.getDataModel(), alarmId)
+        AlarmEditorViewModel(
+            AlarmRepository(context),
+            DataModel.getDataModel(),
+            SettingsRepository(context),
+            alarmId,
+        )
     }
 }

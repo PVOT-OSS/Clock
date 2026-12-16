@@ -23,6 +23,8 @@ import org.prauga.clock.data.DataModel
 import org.prauga.clock.data.Weekdays
 import org.prauga.clock.provider.Alarm
 import org.prauga.clock.provider.AlarmDates
+import org.prauga.clock.settings.SettingsActivity
+import org.prauga.clock.settings.data.SettingsRepository
 import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
@@ -31,6 +33,7 @@ class AlarmEditorViewModelTest {
     @get:Rule val main = MainDispatcherRule()
 
     private val context = ApplicationProvider.getApplicationContext<Context>()
+    private val settings = SettingsRepository(context)
     private val repository = AlarmRepository(context, main.dispatcher)
 
     @Test
@@ -88,6 +91,16 @@ class AlarmEditorViewModelTest {
     }
 
     @Test
+    fun theFirstDayOfTheWeekFollowsTheSetting() = runTest {
+        val testSubject = editor(Alarm.INVALID_ID)
+
+        settings.putString(SettingsActivity.KEY_WEEK_START, Calendar.SATURDAY.toString())
+
+        val state = testSubject.state.first { it is UiState.Success } as UiState.Success
+        assertEquals(Weekdays.Order.SAT_TO_FRI, state.data.weekdayOrder)
+    }
+
+    @Test
     fun savingADraftTurnsTheAlarmOnAndKeepsItsSound() {
         val stored = Alarm(6, 45).apply { increasingVolume = true }
         val sound = stored.alert
@@ -100,7 +113,13 @@ class AlarmEditorViewModelTest {
         assertTrue(stored.increasingVolume)
     }
 
-    private fun editor(id: Long) = AlarmEditorViewModel(repository, DataModel.getDataModel(), id)
+    private fun editor(id: Long) =
+        AlarmEditorViewModel(
+            repository,
+            DataModel.getDataModel(),
+            settings,
+            id,
+        )
 
     private suspend fun AlarmEditorViewModel.draft() =
         (state.first { it is UiState.Success } as UiState.Success).data.draft

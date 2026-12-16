@@ -5,6 +5,7 @@
 
 package org.prauga.clock.alarms.ui
 
+import org.prauga.clock.data.Weekdays
 import org.prauga.clock.provider.Alarm
 import org.prauga.clock.provider.AlarmGroup
 
@@ -14,4 +15,5 @@ data class AlarmEditorState(
     val preview: Alarm,
     val groups: List<AlarmGroup>,
     val isWakeUp: Boolean,
+    val weekdayOrder: Weekdays.Order,
 )

@@ -7,6 +7,8 @@ package org.prauga.clock.worldclock.ui
 
 import android.content.Context
 import android.content.Intent
+import android.icu.text.SimpleDateFormat
+import android.icu.util.TimeZone as IcuTimeZone
 import android.text.format.DateFormat
 import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
@@ -68,6 +70,7 @@ import com.prauga.pvot.designsystem.components.list.PvotListRow
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 import java.util.Calendar
 import java.util.Date
+import java.util.Locale
 import java.util.TimeZone
 import kotlinx.coroutines.delay
 import org.prauga.clock.AnalogClock
@@ -392,11 +395,11 @@ private fun formatTime(context: Context, now: Long, zone: TimeZone, seconds: Boo
             else -> if (seconds) "hmsa" else "hma"
         }
     val format =
-        android.icu.text.SimpleDateFormat(
-            DateFormat.getBestDateTimePattern(java.util.Locale.getDefault(), skeleton),
-            java.util.Locale.getDefault(),
+        SimpleDateFormat(
+            DateFormat.getBestDateTimePattern(Locale.getDefault(), skeleton),
+            Locale.getDefault(),
         )
-    format.timeZone = android.icu.util.TimeZone.getTimeZone(zone.id)
+    format.timeZone = IcuTimeZone.getTimeZone(zone.id)
     return format.format(Date(now))
 }
 

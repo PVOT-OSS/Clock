@@ -49,6 +49,7 @@ import com.prauga.pvot.designsystem.components.textfield.PvotTextField
 import com.prauga.pvot.designsystem.navigation.PvotTopBarAction
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 import java.util.Calendar
+import java.util.Locale
 import java.util.TimeZone
 import org.prauga.clock.R
 import org.prauga.clock.data.DataModel
@@ -186,7 +187,7 @@ private fun CitySelectionBody(
 private fun timeIn(zone: TimeZone, twentyFour: Boolean): String {
     val calendar = Calendar.getInstance(zone)
     val skeleton = if (twentyFour) "Hm" else "hma"
-    val pattern = DateFormat.getBestDateTimePattern(java.util.Locale.getDefault(), skeleton)
+    val pattern = DateFormat.getBestDateTimePattern(Locale.getDefault(), skeleton)
     return DateFormat.format(pattern, calendar).toString()
 }
 

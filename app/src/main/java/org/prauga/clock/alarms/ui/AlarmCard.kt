@@ -5,6 +5,7 @@
 
 package org.prauga.clock.alarms.ui
 
+import android.content.Context
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -109,7 +110,7 @@ fun AlarmCard(
     }
 }
 
-private fun summary(context: android.content.Context, alarm: Alarm): String {
+private fun summary(context: Context, alarm: Alarm): String {
     AlarmDatePicker.summary(context, alarm, Calendar.getInstance())?.let {
         return it
     }

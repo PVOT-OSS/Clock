@@ -12,6 +12,7 @@ import android.database.ContentObserver
 import android.hardware.Sensor
 import android.hardware.SensorManager
 import android.media.AudioManager
+import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.os.Vibrator
@@ -78,7 +79,7 @@ class SettingsRepository(context: Context) {
 
     fun setAlarmVolume(volume: Int) = audio.setStreamVolume(AudioManager.STREAM_ALARM, volume, 0)
 
-    fun startAlarmPreview(uri: android.net.Uri) = RingtonePreviewKlaxon.start(app, uri)
+    fun startAlarmPreview(uri: Uri) = RingtonePreviewKlaxon.start(app, uri)
 
     fun stopAlarmPreview() = RingtonePreviewKlaxon.stop(app)
 

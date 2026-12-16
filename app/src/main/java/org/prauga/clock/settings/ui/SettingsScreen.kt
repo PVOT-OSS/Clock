@@ -45,6 +45,7 @@ import com.prauga.pvot.designsystem.components.list.PvotPreferenceRow
 import com.prauga.pvot.designsystem.components.list.PvotSwitchRow
 import com.prauga.pvot.designsystem.components.slider.PvotSlider
 import com.prauga.pvot.designsystem.theme.PvotSpacing
+import java.util.TimeZone
 import org.prauga.clock.R
 import org.prauga.clock.ScreensaverActivity
 import org.prauga.clock.Utils
@@ -124,7 +125,7 @@ private fun SettingsBody(
             R.string.home_time_zone,
             content.zoneNames,
             content.zoneIds,
-            java.util.TimeZone.getDefault().id,
+            TimeZone.getDefault().id,
         )
     val autoSilence =
         list(
@@ -259,7 +260,7 @@ private fun SettingsBody(
                     enabled = autoHome,
                     summary =
                         entry(homeZone).ifEmpty {
-                            java.util.TimeZone.getTimeZone(value(homeZone)).displayName
+                            TimeZone.getTimeZone(value(homeZone)).displayName
                         },
                 )
                 item {

@@ -6,7 +6,10 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.pvot.android.compose)
+    alias(libs.plugins.dependency.guard)
 }
+
+dependencyGuard { configuration("releaseRuntimeClasspath") { tree = true } }
 
 val versionMajor = rootProject.extra["versionMajor"] as Int
 val versionMinor = rootProject.extra["versionMinor"] as Int

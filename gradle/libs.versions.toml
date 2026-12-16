@@ -9,6 +9,7 @@ composeBom = "2026.02.01"
 composeRules = "0.6.8"
 constraintlayout = "2.0.0"
 core = "1.19.0"
+dependencyGuard = "0.5.0"
 detekt = "2.0.0-alpha.6"
 junit = "4.13.2"
 kotlin = "2.4.21"
@@ -46,6 +47,7 @@ material = { module = "com.google.android.material:material", version.ref = "mat
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
+dependency-guard = { id = "com.dropbox.dependency-guard", version.ref = "dependencyGuard" }
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 pvot-android-compose = { id = "pvot.android.compose" }

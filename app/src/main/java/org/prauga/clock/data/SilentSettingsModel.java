@@ -40,6 +40,7 @@ import android.os.Looper;
 
 import androidx.core.app.NotificationManagerCompat;
 
+import org.prauga.clock.LogUtils;
 import org.prauga.clock.data.DataModel.SilentSetting;
 
 import java.util.ArrayList;
@@ -191,6 +192,7 @@ final class SilentSettingsModel {
                 return interruptionFilter == INTERRUPTION_FILTER_NONE;
             } catch (Exception e) {
                 // Since this is purely informational, avoid crashing the app.
+                LogUtils.e("Could not read Do Not Disturb", e);
                 return false;
             }
         }
@@ -200,6 +202,7 @@ final class SilentSettingsModel {
                 return mAudioManager.getStreamVolume(STREAM_ALARM) <= 0;
             } catch (Exception e) {
                 // Since this is purely informational, avoid crashing the app.
+                LogUtils.e("Could not read the alarm volume", e);
                 return false;
             }
         }
@@ -209,6 +212,7 @@ final class SilentSettingsModel {
                 return RingtoneManager.getActualDefaultRingtoneUri(mContext, TYPE_ALARM) == null;
             } catch (Exception e) {
                 // Since this is purely informational, avoid crashing the app.
+                LogUtils.e("Could not read the default alarm sound", e);
                 return false;
             }
         }
@@ -218,6 +222,7 @@ final class SilentSettingsModel {
                 return !NotificationManagerCompat.from(mContext).areNotificationsEnabled();
             } catch (Exception e) {
                 // Since this is purely informational, avoid crashing the app.
+                LogUtils.e("Could not read the notification setting", e);
                 return false;
             }
         }

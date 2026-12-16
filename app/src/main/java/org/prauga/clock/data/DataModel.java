@@ -39,6 +39,7 @@ import android.view.View;
 import androidx.annotation.Keep;
 import androidx.annotation.StringRes;
 
+import org.prauga.clock.LogUtils;
 import org.prauga.clock.BuildConfig;
 import org.prauga.clock.Predicate;
 import org.prauga.clock.R;
@@ -157,8 +158,8 @@ public final class DataModel {
                             .putExtra("app_uid", context.getApplicationInfo().uid)
                             .addFlags(FLAG_ACTIVITY_NEW_TASK));
                     return;
-                } catch (Exception ignored) {
-                    // best attempt only; recovery code below
+                } catch (Exception e) {
+                    LogUtils.e("Could not open the notification settings", e);
                 }
 
                 // Fall back to opening the app settings page.

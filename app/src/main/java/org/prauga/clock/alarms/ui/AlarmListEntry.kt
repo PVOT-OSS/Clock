@@ -29,11 +29,6 @@ sealed interface AlarmListEntry {
     }
 }
 
-enum class AlarmListSection {
-    WakeUp,
-    Others,
-}
-
 fun alarmListEntries(content: AlarmsContent, columns: Int): List<AlarmListEntry> = buildList {
     content.wakeUp?.let {
         add(AlarmListEntry.Title(AlarmListSection.WakeUp))

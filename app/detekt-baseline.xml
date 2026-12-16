@@ -2,7 +2,7 @@
 <SmellBaseline>
   <ManuallySuppressedIssues/>
   <CurrentIssues>
-    <ID>CompositionLocalAllowlist:TabAction.kt:val LocalTabActionSlot = staticCompositionLocalOf { TabActionSlot() }</ID>
+    <ID>CompositionLocalAllowlist:TabActionSlot.kt:val LocalTabActionSlot = staticCompositionLocalOf { TabActionSlot() }</ID>
     <ID>CyclomaticComplexMethod:BedtimeViewModel.kt:BedtimeViewModel$fun onEvent</ID>
     <ID>CyclomaticComplexMethod:ClockApp.kt:@Composable fun ClockApp</ID>
     <ID>CyclomaticComplexMethod:HandleUris.kt:HandleUris$private fun handle</ID>
@@ -39,7 +39,7 @@
     <ID>MagicNumber:BedtimeSettings.kt:BedtimeSettings$22</ID>
     <ID>MagicNumber:BedtimeSettings.kt:BedtimeSettings$30</ID>
     <ID>MagicNumber:CitySelectionScreen.kt:60</ID>
-    <ID>MagicNumber:RecordSoundHolder.kt:RecordSoundViewHolder$0.63f</ID>
+    <ID>MagicNumber:RecordSoundViewHolder.kt:RecordSoundViewHolder$0.63f</ID>
     <ID>MagicNumber:SleepSoundService.kt:SleepSoundService$500</ID>
     <ID>MagicNumber:SleepSoundService.kt:SleepSoundService.NoiseGenerator$0.02f</ID>
     <ID>MagicNumber:SleepSoundService.kt:SleepSoundService.NoiseGenerator$0.0990460f</ID>
@@ -53,10 +53,10 @@
     <ID>MagicNumber:SleepSoundService.kt:SleepSoundService.NoiseGenerator$1.02f</ID>
     <ID>MagicNumber:SleepSoundService.kt:SleepSoundService.NoiseGenerator$1.0526913f</ID>
     <ID>MagicNumber:SleepSoundService.kt:SleepSoundService.NoiseGenerator$3.5f</ID>
-    <ID>MagicNumber:Sunrise.kt:SunriseActivity$0.01f</ID>
-    <ID>MagicNumber:Sunrise.kt:SunriseActivity$0.5f</ID>
-    <ID>MagicNumber:Sunrise.kt:SunriseActivity$0.99f</ID>
-    <ID>MagicNumber:Sunrise.kt:SunriseActivity$1_000</ID>
+    <ID>MagicNumber:SunriseActivity.kt:SunriseActivity$0.01f</ID>
+    <ID>MagicNumber:SunriseActivity.kt:SunriseActivity$0.5f</ID>
+    <ID>MagicNumber:SunriseActivity.kt:SunriseActivity$0.99f</ID>
+    <ID>MagicNumber:SunriseActivity.kt:SunriseActivity$1_000</ID>
     <ID>MagicNumber:TimerPresets.kt:3600</ID>
     <ID>MagicNumber:TimerPresets.kt:60</ID>
     <ID>MatchingDeclarationName:SettingsScreen.kt:ListSetting</ID>

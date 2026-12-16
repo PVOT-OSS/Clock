@@ -10,8 +10,6 @@ import android.content.ContentUris
 import android.content.ContentValues
 import org.prauga.clock.provider.ClockContract.AlarmGroupsColumns
 
-data class AlarmGroup(val id: Long, val name: String, val position: Int, val collapsed: Boolean)
-
 object AlarmGroups {
 
     private val COLUMNS =

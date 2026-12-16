@@ -8,7 +8,6 @@ package org.prauga.clock.alarms.ui
 import androidx.annotation.StringRes
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.graphics.Color
 import com.prauga.pvot.designsystem.theme.PvotTheme
 import org.prauga.clock.R
 
@@ -25,8 +24,6 @@ enum class AlarmColor(@StringRes val label: Int) {
         fun of(stored: Int): AlarmColor? = entries.getOrNull(stored)
     }
 }
-
-class AlarmAccent(val color: Color, val onColor: Color)
 
 @Composable
 fun AlarmColor.accent(): AlarmAccent {

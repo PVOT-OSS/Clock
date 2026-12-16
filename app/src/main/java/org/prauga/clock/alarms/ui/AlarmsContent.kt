@@ -8,14 +8,6 @@ package org.prauga.clock.alarms.ui
 import org.prauga.clock.data.Weekdays
 import org.prauga.clock.provider.AlarmGroup
 
-data class AlarmGroupSection(val group: AlarmGroup, val alarms: List<AlarmItem>) {
-    val enabledCount: Int
-        get() = alarms.count { it.enabled }
-
-    val anyOn: Boolean
-        get() = enabledCount > 0
-}
-
 data class AlarmsContent(
     val wakeUp: AlarmItem?,
     val groups: List<AlarmGroupSection>,

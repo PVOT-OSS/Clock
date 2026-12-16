@@ -10,18 +10,10 @@ import androidx.annotation.StringRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.staticCompositionLocalOf
 
 class TabAction(@DrawableRes val icon: Int, @StringRes val label: Int, val onClick: () -> Unit)
-
-class TabActionSlot {
-    var action by mutableStateOf<TabAction?>(null)
-}
-
-val LocalTabActionSlot = staticCompositionLocalOf { TabActionSlot() }
 
 @Composable
 fun ScreenAction(@DrawableRes icon: Int, @StringRes label: Int, onClick: () -> Unit) {

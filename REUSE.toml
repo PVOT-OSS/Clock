@@ -19,6 +19,12 @@ SPDX-FileCopyrightText = "Saalim Quadri <danascape@gmail.com>"
 SPDX-License-Identifier = "Apache-2.0"
 
 [[annotations]]
+path = "**/detekt-baseline.xml"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Saalim Quadri <danascape@gmail.com>"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
 path = "**"
 precedence = "closest"
 SPDX-FileCopyrightText = ["The Android Open Source Project", "The LineageOS Project"]

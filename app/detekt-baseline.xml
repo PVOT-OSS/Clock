@@ -1,0 +1,99 @@
+<?xml version="1.0" ?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CompositionLocalAllowlist:TabAction.kt:val LocalTabActionSlot = staticCompositionLocalOf { TabActionSlot() }</ID>
+    <ID>CyclomaticComplexMethod:BedtimeViewModel.kt:BedtimeViewModel$fun onEvent</ID>
+    <ID>CyclomaticComplexMethod:ClockApp.kt:@Composable fun ClockApp</ID>
+    <ID>CyclomaticComplexMethod:HandleUris.kt:HandleUris$private fun handle</ID>
+    <ID>CyclomaticComplexMethod:SleepDial.kt:@Composable fun SleepDial</ID>
+    <ID>CyclomaticComplexMethod:StopwatchScreen.kt:@Composable private fun StopwatchBody</ID>
+    <ID>CyclomaticComplexMethod:TimerViewModel.kt:TimerViewModel$fun onEvent</ID>
+    <ID>LongMethod:AlarmDialogs.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun AlarmDateDialog</ID>
+    <ID>LongMethod:AlarmGroupHeader.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun AlarmGroupHeader</ID>
+    <ID>LongMethod:AlarmsScreen.kt:@Composable fun AlarmsScreen</ID>
+    <ID>LongMethod:AlarmsScreen.kt:@Composable private fun AlarmList</ID>
+    <ID>LongMethod:BedtimeScreen.kt:@Composable private fun BedtimeBody</ID>
+    <ID>LongMethod:CitySelectionScreen.kt:@Composable private fun CitySelectionBody</ID>
+    <ID>LongMethod:ClockApp.kt:@Composable fun ClockApp</ID>
+    <ID>LongMethod:ClockScreen.kt:@Composable private fun ClockBody</ID>
+    <ID>LongMethod:ScreensaverSettingsScreen.kt:@Composable private fun ScreensaverSettingsBody</ID>
+    <ID>LongMethod:SettingsScreen.kt:@Composable private fun SettingsBody</ID>
+    <ID>LongMethod:SleepDial.kt:@Composable fun SleepDial</ID>
+    <ID>LongMethod:SleepDial.kt:@Composable private fun DialCanvas</ID>
+    <ID>LongMethod:StopwatchScreen.kt:@Composable private fun StopwatchBody</ID>
+    <ID>LongMethod:StopwatchScreen.kt:@Composable private fun StopwatchControls</ID>
+    <ID>LongMethod:TimerScreen.kt:@Composable private fun TimerSetup</ID>
+    <ID>LongMethod:TimerTabletop.kt:@Composable fun TimerTabletop</ID>
+    <ID>MagicNumber:AlarmDates.kt:AlarmDates$1000</ID>
+    <ID>MagicNumber:AlarmGroups.kt:AlarmGroups$3</ID>
+    <ID>MagicNumber:AlarmReliability.kt:AlarmReliability$4</ID>
+    <ID>MagicNumber:BedtimeCards.kt:15</ID>
+    <ID>MagicNumber:BedtimeCards.kt:30</ID>
+    <ID>MagicNumber:BedtimeCards.kt:60</ID>
+    <ID>MagicNumber:BedtimeScreen.kt:15</ID>
+    <ID>MagicNumber:BedtimeScreen.kt:30</ID>
+    <ID>MagicNumber:BedtimeScreen.kt:45</ID>
+    <ID>MagicNumber:BedtimeScreen.kt:60</ID>
+    <ID>MagicNumber:BedtimeSettings.kt:BedtimeSettings$15</ID>
+    <ID>MagicNumber:BedtimeSettings.kt:BedtimeSettings$22</ID>
+    <ID>MagicNumber:BedtimeSettings.kt:BedtimeSettings$30</ID>
+    <ID>MagicNumber:CitySelectionScreen.kt:60</ID>
+    <ID>MagicNumber:RecordSoundHolder.kt:RecordSoundViewHolder$0.63f</ID>
+    <ID>MagicNumber:SleepSoundService.kt:SleepSoundService$500</ID>
+    <ID>MagicNumber:SleepSoundService.kt:SleepSoundService.NoiseGenerator$0.02f</ID>
+    <ID>MagicNumber:SleepSoundService.kt:SleepSoundService.NoiseGenerator$0.0990460f</ID>
+    <ID>MagicNumber:SleepSoundService.kt:SleepSoundService.NoiseGenerator$0.1848f</ID>
+    <ID>MagicNumber:SleepSoundService.kt:SleepSoundService.NoiseGenerator$0.2965164f</ID>
+    <ID>MagicNumber:SleepSoundService.kt:SleepSoundService.NoiseGenerator$0.2f</ID>
+    <ID>MagicNumber:SleepSoundService.kt:SleepSoundService.NoiseGenerator$0.57000f</ID>
+    <ID>MagicNumber:SleepSoundService.kt:SleepSoundService.NoiseGenerator$0.5f</ID>
+    <ID>MagicNumber:SleepSoundService.kt:SleepSoundService.NoiseGenerator$0.96300f</ID>
+    <ID>MagicNumber:SleepSoundService.kt:SleepSoundService.NoiseGenerator$0.99765f</ID>
+    <ID>MagicNumber:SleepSoundService.kt:SleepSoundService.NoiseGenerator$1.02f</ID>
+    <ID>MagicNumber:SleepSoundService.kt:SleepSoundService.NoiseGenerator$1.0526913f</ID>
+    <ID>MagicNumber:SleepSoundService.kt:SleepSoundService.NoiseGenerator$3.5f</ID>
+    <ID>MagicNumber:Sunrise.kt:SunriseActivity$0.01f</ID>
+    <ID>MagicNumber:Sunrise.kt:SunriseActivity$0.5f</ID>
+    <ID>MagicNumber:Sunrise.kt:SunriseActivity$0.99f</ID>
+    <ID>MagicNumber:Sunrise.kt:SunriseActivity$1_000</ID>
+    <ID>MagicNumber:TimerPresets.kt:3600</ID>
+    <ID>MagicNumber:TimerPresets.kt:60</ID>
+    <ID>MatchingDeclarationName:SettingsScreen.kt:ListSetting</ID>
+    <ID>MatchingDeclarationName:Snackbars.kt:ClockSnackbars</ID>
+    <ID>ModifierMissing:AlarmGroupDialogs.kt:@Composable fun GroupActionsSheet</ID>
+    <ID>ModifierMissing:AlarmGroupDialogs.kt:@Composable fun GroupNameDialog</ID>
+    <ID>ModifierMissing:AlarmsScreen.kt:@Composable fun AlarmsScreen</ID>
+    <ID>ModifierMissing:ClockApp.kt:@Composable fun ClockApp</ID>
+    <ID>ModifierMissing:StopwatchScreen.kt:@Composable fun LapRow</ID>
+    <ID>ModifierMissing:TimerPresets.kt:@Composable fun PresetActionsSheet</ID>
+    <ID>ModifierMissing:TimerPresets.kt:@Composable fun PresetEditorDialog</ID>
+    <ID>ModifierMissing:TimerTabletop.kt:@Composable fun TimerTabletop</ID>
+    <ID>ModifierMissing:WeekdayButtons.kt:@Composable fun WeekdayButtons</ID>
+    <ID>ModifierWithoutDefault:AlarmRinging.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:SleepDial.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:TimerPresets.kt:modifier: Modifier</ID>
+    <ID>ParameterNaming:AlarmsScreen.kt:onScrolled: () -&gt; Unit</ID>
+    <ID>ParameterNaming:StopwatchScreen.kt:onShowSaved: (() -&gt; Unit)?</ID>
+    <ID>ReturnCount:AlarmCard.kt:private fun summary: String</ID>
+    <ID>ReturnCount:BedtimeScheduler.kt:BedtimeScheduler$private fun nextReminder: Calendar?</ID>
+    <ID>ReturnCount:BedtimeScheduler.kt:BedtimeScheduler$private fun scheduleMode</ID>
+    <ID>ReturnCount:RecordedSounds.kt:RecordedSounds$@JvmStatic fun importRecording: Pair&lt;Uri, String&gt;?</ID>
+    <ID>ReturnCount:TomorrowsEvent.kt:TomorrowsEvent$@JvmStatic fun describe: String</ID>
+    <ID>TooGenericExceptionCaught:BedtimeMode.kt:BedtimeMode$e: RuntimeException</ID>
+    <ID>TooManyFunctions:AlarmEditor.kt:org.prauga.clock.alarms.ui.AlarmEditor.kt</ID>
+    <ID>TooManyFunctions:AlarmRepository.kt:AlarmRepository</ID>
+    <ID>TooManyFunctions:BedtimeCards.kt:org.prauga.clock.bedtime.ui.BedtimeCards.kt</ID>
+    <ID>TooManyFunctions:ClockScreen.kt:org.prauga.clock.worldclock.ui.ClockScreen.kt</ID>
+    <ID>UnstableCollections:BedtimeScreen.kt:List&lt;WakeUpAlarm&gt;?</ID>
+    <ID>UnstableCollections:ClockScreen.kt:List&lt;City&gt;</ID>
+    <ID>UnstableCollections:ExpiredTimers.kt:List&lt;TimerItem&gt;</ID>
+    <ID>UnstableCollections:SavedSessions.kt:List&lt;Long&gt;</ID>
+    <ID>UnstableCollections:SavedSessions.kt:List&lt;StopwatchSession&gt;</ID>
+    <ID>UnstableCollections:StopwatchScreen.kt:List&lt;Lap&gt;</ID>
+    <ID>UnstableCollections:TimerScreen.kt:List&lt;TimerItem&gt;</ID>
+    <ID>UnstableCollections:TimerScreen.kt:List&lt;TimerPreset&gt;</ID>
+    <ID>UnstableCollections:TimerTabletop.kt:List&lt;TimerItem&gt;</ID>
+    <ID>ViewModelInjection:ClockScreen.kt:val viewModel: ClockViewModel = viewModel { ClockViewModel(DataModel.getDataModel(), { Utils.getNextAlarm(context) }) }</ID>
+  </CurrentIssues>
+</SmellBaseline>

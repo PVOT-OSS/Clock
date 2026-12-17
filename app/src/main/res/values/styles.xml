@@ -107,7 +107,7 @@
 
     <style name="Theme.DeskClock.DigitalWidgetLightBg" parent="Theme.Material3Expressive.DynamicColors.Light">
         <item name="appWidgetBackgroundTint">@android:color/system_accent2_100</item>
-        <item name="appWidgetLabelTint">?attr/colorPrimaryContainer</item>
+        <item name="appWidgetLabelTint">@android:color/system_accent1_700</item>
         <item name="appWidgetTextAppearancePrimary">@style/TextAppearance.DigitalAppWidget.TextClockPrimary.LightBg</item>
         <item name="appWidgetTextAppearancePrimaryLabel">@style/TextAppearance.DigitalAppWidget.Label.LightBg</item>
         <item name="appWidgetTextAppearanceSecondary">@style/TextAppearance.DigitalAppWidget.WorldClock.LightBg</item>
@@ -130,7 +130,7 @@
     </style>
 
     <style name="TextAppearance.DigitalAppWidget.TextClockPrimary.TransparentLightBg">
-        <item name="android:textColor">?attr/colorPrimaryContainer</item>
+        <item name="android:textColor">@android:color/system_accent1_700</item>
     </style>
 
     <style name="TextAppearance.DigitalAppWidget.TextClockPrimary.DarkBg">
@@ -139,7 +139,7 @@
     </style>
 
     <style name="TextAppearance.DigitalAppWidget.TextClockPrimary.LightBg">
-        <item name="android:textColor">?attr/colorPrimaryContainer</item>
+        <item name="android:textColor">@android:color/system_accent1_700</item>
         <item name="android:fontFamily">sans-serif-light</item>
     </style>
 
@@ -160,7 +160,7 @@
         <item name="android:textColor">?attr/colorPrimaryContainer</item>
     </style>
     <style name="TextAppearance.DigitalAppWidget.Label.LightBg" parent="TextAppearance.DigitalAppWidget.Label">
-        <item name="android:textColor">?attr/colorPrimaryContainer</item>
+        <item name="android:textColor">@android:color/system_accent1_700</item>
     </style>
 
     <style name="TextAppearance.DigitalAppWidget.WorldClock.Primary" parent="TextAppearance.DigitalAppWidget">
@@ -172,11 +172,11 @@
     </style>
 
     <style name="TextAppearance.DigitalAppWidget.WorldClock.TransparentLightBg" parent="TextAppearance.DigitalAppWidget.WorldClock.Primary">
-        <item name="android:textColor">?attr/colorPrimaryContainer</item>
+        <item name="android:textColor">@android:color/system_accent1_700</item>
     </style>
 
     <style name="TextAppearance.DigitalAppWidget.WorldClock.DarkBg" parent="TextAppearance.DigitalAppWidget.WorldClock.Primary">
-        <item name="android:textColor">?attr/colorSecondary</item>
+        <item name="android:textColor">@android:color/system_accent2_100</item>
     </style>
 
     <style name="TextAppearance.DigitalAppWidget.WorldClock.LightBg" parent="TextAppearance.DigitalAppWidget.WorldClock.Primary">
@@ -196,14 +196,15 @@
     </style>
 
     <style name="TextAppearance.DigitalAppWidget.WorldClock.Label.DarkBg" parent="TextAppearance.DigitalAppWidget.WorldClock.Label">
-        <item name="android:textColor">?attr/colorSecondary</item>
+        <item name="android:textColor">@android:color/system_accent2_100</item>
     </style>
 
     <style name="TextAppearance.DigitalAppWidget.WorldClock.Label.LightBg" parent="TextAppearance.DigitalAppWidget.WorldClock.Label">
         <item name="android:textColor">?attr/colorSecondary</item>
     </style>
 
-    <style name="Theme.DeskClock.DigitalWidgetConfigurationTheme" parent="Theme.Material3Expressive.DynamicColors.Dark.NoActionBar">
+    <style name="Theme.DeskClock.DigitalWidgetConfigurationTheme" parent="Theme.Material3Expressive.DynamicColors.Light.NoActionBar">
+        <item name="android:windowLightStatusBar">true</item>
         <item name="appWidgetConfigBackground">?attr/colorSurface</item>
         <item name="appWidgetConfigTitle">?attr/colorOnSurface</item>
         <item name="appWidgetConfigSubtitle">?attr/colorOnSurfaceVariant</item>

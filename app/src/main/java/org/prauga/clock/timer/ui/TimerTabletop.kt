@@ -36,67 +36,76 @@ fun TimerTabletop(
     ScreenAction(R.drawable.ic_t_plus, R.string.new_timer, onAdd)
     PvotTabletopSplit(
         modifier = Modifier.fillMaxSize(),
-        top = {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding =
-                    PaddingValues(
-                        start = PvotSpacing.L,
-                        end = PvotSpacing.L,
-                        top = padding.calculateTopPadding(),
-                    ),
-                verticalArrangement =
-                    Arrangement.spacedBy(PvotSpacing.S, Alignment.CenterVertically),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                items(timers, key = { it.id }) { item ->
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        Text(timerLabel(item), style = MaterialTheme.typography.titleMedium)
-                        Text(
-                            formatRemaining(item.remainingAt(now)),
-                            style =
-                                if (timers.size == 1) MaterialTheme.typography.displayLarge
-                                else MaterialTheme.typography.displayMedium,
-                            fontWeight = FontWeight.Light,
-                            color =
-                                if (item.state == Timer.State.EXPIRED) {
-                                    MaterialTheme.colorScheme.error
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
-                                },
-                        )
-                    }
-                }
-            }
-        },
-        bottom = {
-            LazyColumn(
-                modifier = Modifier.fillMaxSize(),
-                contentPadding =
-                    PaddingValues(
-                        start = PvotSpacing.L,
-                        end = PvotSpacing.L,
-                        top = PvotSpacing.M,
-                        bottom = screenPadding(padding).calculateBottomPadding(),
-                    ),
-                verticalArrangement = Arrangement.spacedBy(PvotSpacing.M),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                items(timers, key = { it.id }) { item ->
-                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        if (timers.size > 1) {
-                            Text(
-                                timerLabel(item),
-                                style = MaterialTheme.typography.labelLarge,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        TimerControls(item, onEvent)
-                    }
-                }
-            }
-        },
+        top = { TabletopTimes(timers, now, padding) },
+        bottom = { TabletopControls(timers, padding, onEvent) },
     )
+}
+
+@Composable
+private fun TabletopTimes(timers: List<TimerItem>, now: Long, padding: PaddingValues) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding =
+            PaddingValues(
+                start = PvotSpacing.L,
+                end = PvotSpacing.L,
+                top = padding.calculateTopPadding(),
+            ),
+        verticalArrangement = Arrangement.spacedBy(PvotSpacing.S, Alignment.CenterVertically),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        items(timers, key = { it.id }) { item ->
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(timerLabel(item), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    formatRemaining(item.remainingAt(now)),
+                    style =
+                        if (timers.size == 1) MaterialTheme.typography.displayLarge
+                        else MaterialTheme.typography.displayMedium,
+                    fontWeight = FontWeight.Light,
+                    color =
+                        if (item.state == Timer.State.EXPIRED) {
+                            MaterialTheme.colorScheme.error
+                        } else {
+                            MaterialTheme.colorScheme.onSurface
+                        },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun TabletopControls(
+    timers: List<TimerItem>,
+    padding: PaddingValues,
+    onEvent: (TimerEvent) -> Unit,
+) {
+    LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding =
+            PaddingValues(
+                start = PvotSpacing.L,
+                end = PvotSpacing.L,
+                top = PvotSpacing.M,
+                bottom = screenPadding(padding).calculateBottomPadding(),
+            ),
+        verticalArrangement = Arrangement.spacedBy(PvotSpacing.M),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        items(timers, key = { it.id }) { item ->
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                if (timers.size > 1) {
+                    Text(
+                        timerLabel(item),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                TimerControls(item, onEvent)
+            }
+        }
+    }
 }
 
 @Composable

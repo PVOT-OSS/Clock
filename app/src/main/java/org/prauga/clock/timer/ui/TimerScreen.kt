@@ -8,7 +8,6 @@ package org.prauga.clock.timer.ui
 import android.os.SystemClock
 import android.text.format.DateUtils
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -17,9 +16,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -32,7 +29,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameMillis
@@ -53,20 +49,16 @@ import com.prauga.pvot.designsystem.components.PvotScreen
 import com.prauga.pvot.designsystem.components.button.PvotButton
 import com.prauga.pvot.designsystem.components.button.PvotButtonStyle
 import com.prauga.pvot.designsystem.components.button.PvotIconButton
-import com.prauga.pvot.designsystem.components.picker.PvotDurationPicker
 import com.prauga.pvot.designsystem.components.progress.PvotLinearProgress
 import com.prauga.pvot.designsystem.motion.pvotReveal
 import com.prauga.pvot.designsystem.theme.PvotSpacing
 import kotlin.math.abs
-import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
 import org.prauga.clock.R
 import org.prauga.clock.common.ScreenAction
 import org.prauga.clock.common.screenPadding
 import org.prauga.clock.data.DataModel
 import org.prauga.clock.data.Timer
-import org.prauga.clock.timer.data.TimerPreset
 import org.prauga.clock.timer.data.TimerPresetsRepository
 
 @Composable
@@ -136,111 +128,6 @@ fun timerViewModel(expiredOnly: Boolean = false): TimerViewModel {
     return viewModel {
         TimerViewModel(DataModel.getDataModel(), TimerPresetsRepository(context), expiredOnly)
     }
-}
-
-@Composable
-private fun TimerSetup(
-    presets: List<TimerPreset>,
-    draft: TimerDraft,
-    onDraftChange: (TimerDraft) -> Unit,
-    padding: PaddingValues,
-    canCancel: Boolean,
-    onCancel: () -> Unit,
-    onStart: (Long, String) -> Unit,
-    onEvent: (TimerEvent) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val duration = draft.duration
-    var actionsFor by rememberSaveable { mutableStateOf<Long?>(null) }
-    var editing by rememberSaveable { mutableStateOf<Long?>(null) }
-    var editorOpen by rememberSaveable { mutableStateOf(false) }
-    val label =
-        presets
-            .firstOrNull {
-                it.id == draft.presetId && it.lengthMillis == duration.inWholeMilliseconds
-            }
-            ?.name
-            .orEmpty()
-    if (duration > Duration.ZERO) {
-        ScreenAction(R.drawable.ic_t_player_play, R.string.timer_start) {
-            onStart(duration.inWholeMilliseconds, label)
-        }
-    }
-    LazyVerticalGrid(
-        columns = GridCells.Adaptive(PresetChipSize),
-        state = rememberLazyGridState(),
-        contentPadding = screenPadding(padding),
-        horizontalArrangement = Arrangement.spacedBy(PvotSpacing.M),
-        verticalArrangement = Arrangement.spacedBy(PvotSpacing.M),
-        modifier = modifier.fillMaxSize(),
-    ) {
-        item(key = KEY_PICKER, span = { GridItemSpan(maxLineSpan) }) {
-            PvotDurationPicker(
-                duration = duration,
-                onDurationChange = { onDraftChange(draft.copy(duration = it)) },
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
-        if (canCancel) {
-            item(key = KEY_CANCEL, span = { GridItemSpan(maxLineSpan) }) {
-                Box(contentAlignment = Alignment.Center) {
-                    PvotButton(
-                        text = stringResource(android.R.string.cancel),
-                        onClick = onCancel,
-                        style = PvotButtonStyle.Text,
-                    )
-                }
-            }
-        }
-        item(key = KEY_SAVED, span = { GridItemSpan(maxLineSpan) }) {
-            Text(
-                stringResource(R.string.timer_saved),
-                style = MaterialTheme.typography.titleSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = PvotSpacing.M),
-            )
-        }
-        items(presets, key = { it.id }) { preset ->
-            PresetChip(
-                preset = preset,
-                onClick = {
-                    onDraftChange(TimerDraft(preset.lengthMillis.milliseconds, preset.id))
-                },
-                onLongClick = { actionsFor = preset.id },
-            )
-        }
-        item(key = KEY_ADD) {
-            AddPresetChip(
-                onClick = {
-                    editing = null
-                    editorOpen = true
-                }
-            )
-        }
-    }
-
-    PresetActionsSheet(
-        preset = presets.firstOrNull { it.id == actionsFor },
-        onDismiss = { actionsFor = null },
-        onEdit = {
-            actionsFor = null
-            editing = it.id
-            editorOpen = true
-        },
-        onDelete = {
-            actionsFor = null
-            onEvent(TimerEvent.DeletePreset(it.id))
-        },
-    )
-    PresetEditorDialog(
-        preset = presets.firstOrNull { it.id == editing },
-        visible = editorOpen,
-        onDismiss = { editorOpen = false },
-        onSave = { name, length ->
-            onEvent(TimerEvent.SavePreset(editing, name, length))
-            editorOpen = false
-        },
-    )
 }
 
 @Composable
@@ -404,18 +291,3 @@ fun formatRemaining(remaining: Long): String {
 }
 
 private val TimerCardMinWidth = 300.dp
-
-private const val KEY_PICKER = "picker"
-private const val KEY_CANCEL = "cancel"
-private const val KEY_SAVED = "saved"
-private const val KEY_ADD = "add"
-
-private data class TimerDraft(val duration: Duration = Duration.ZERO, val presetId: Long? = null)
-
-private val DraftSaver =
-    Saver<TimerDraft, LongArray>(
-        save = { longArrayOf(it.duration.inWholeSeconds, it.presetId ?: NO_PRESET) },
-        restore = { TimerDraft(it[0].seconds, it[1].takeIf { id -> id != NO_PRESET }) },
-    )
-
-private const val NO_PRESET = -1L

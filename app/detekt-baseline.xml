@@ -18,8 +18,6 @@
     <ID>LongMethod:ScreensaverSettingsScreen.kt:@Composable private fun ScreensaverSettingsBody</ID>
     <ID>LongMethod:SleepDial.kt:@Composable fun SleepDial</ID>
     <ID>LongMethod:SleepDial.kt:@Composable private fun DialCanvas</ID>
-    <ID>LongMethod:TimerScreen.kt:@Composable private fun TimerSetup</ID>
-    <ID>LongMethod:TimerTabletop.kt:@Composable fun TimerTabletop</ID>
     <ID>MagicNumber:AlarmDates.kt:AlarmDates$1000</ID>
     <ID>MagicNumber:AlarmGroups.kt:AlarmGroups$3</ID>
     <ID>MagicNumber:AlarmReliability.kt:AlarmReliability$4</ID>
@@ -86,7 +84,7 @@
     <ID>UnstableCollections:SavedSessions.kt:List&lt;StopwatchSession&gt;</ID>
     <ID>UnstableCollections:StopwatchLayouts.kt:List&lt;Lap&gt;</ID>
     <ID>UnstableCollections:TimerScreen.kt:List&lt;TimerItem&gt;</ID>
-    <ID>UnstableCollections:TimerScreen.kt:List&lt;TimerPreset&gt;</ID>
+    <ID>UnstableCollections:TimerSetup.kt:List&lt;TimerPreset&gt;</ID>
     <ID>UnstableCollections:TimerTabletop.kt:List&lt;TimerItem&gt;</ID>
     <ID>ViewModelInjection:ClockScreen.kt:val viewModel: ClockViewModel = viewModel { ClockViewModel(DataModel.getDataModel(), { Utils.getNextAlarm(context) }) }</ID>
   </CurrentIssues>

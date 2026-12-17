@@ -20,6 +20,8 @@ import static android.view.View.GONE;
 import static android.view.View.OnClickListener;
 import static android.view.View.VISIBLE;
 
+import android.content.res.ColorStateList;
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.MenuItem;
 import android.view.View;
@@ -28,11 +30,11 @@ import android.widget.ImageView;
 import android.widget.PopupMenu;
 import android.widget.TextView;
 
-import androidx.core.content.ContextCompat;
 
 import org.prauga.clock.AnimatorUtils;
 import org.prauga.clock.ItemAdapter;
 import org.prauga.clock.R;
+import org.prauga.clock.ThemeUtils;
 import org.prauga.clock.Utils;
 import com.google.android.material.button.MaterialButton;
 
@@ -66,7 +68,6 @@ final class RingtoneViewHolder extends ItemAdapter.ItemViewHolder<RingtoneHolder
         final boolean opaque = itemHolder.isSelected() || !itemHolder.hasPermissions();
         mNameView.setAlpha(opaque ? 1f : .63f);
         mImageView.setAlpha(opaque ? 1f : .63f);
-        mImageView.clearColorFilter();
 
         final int itemViewType = getItemViewType();
         if (itemViewType == VIEW_TYPE_CUSTOM_SOUND) {
@@ -80,12 +81,16 @@ final class RingtoneViewHolder extends ItemAdapter.ItemViewHolder<RingtoneHolder
         } else {
             mImageView.setImageResource(R.drawable.ic_ringtone);
         }
+        final boolean error = itemViewType == VIEW_TYPE_CUSTOM_SOUND && !itemHolder.hasPermissions();
+        mImageView.setImageTintList(error ? null : ColorStateList.valueOf(ThemeUtils.resolveColor(
+                itemView.getContext(), R.attr.colorOnSurfaceVariant)));
         AnimatorUtils.startDrawableAnimation(mImageView);
 
         mSelectedView.setVisibility(itemHolder.isSelected() ? VISIBLE : GONE);
 
-        final int bgColorId = itemHolder.isSelected() ? R.color.white_08p : R.color.transparent;
-        itemView.setBackgroundColor(ContextCompat.getColor(itemView.getContext(), bgColorId));
+        itemView.setBackgroundColor(itemHolder.isSelected()
+                ? ThemeUtils.resolveColor(itemView.getContext(), R.attr.colorSurfaceVariant)
+                : Color.TRANSPARENT);
 
         if (itemViewType == VIEW_TYPE_CUSTOM_SOUND) {
             mMenuView.setVisibility(VISIBLE);

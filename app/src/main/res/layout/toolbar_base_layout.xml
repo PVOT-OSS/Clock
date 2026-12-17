@@ -25,17 +25,17 @@
         android:id="@+id/app_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?colorPrimary"
+        android:background="?colorSurface"
         android:fitsSystemWindows="true"
         android:outlineAmbientShadowColor="@android:color/transparent"
-        android:outlineSpotShadowColor="@android:color/transparent"
-        android:theme="@style/Theme.Toolbar.Settings">
+        android:outlineSpotShadowColor="@android:color/transparent">
 
         <Toolbar
             android:id="@+id/action_bar"
             android:layout_width="match_parent"
             android:layout_height="?attr/actionBarSize"
             android:theme="?android:attr/actionBarTheme"
+            android:titleTextColor="?colorOnSurface"
             android:transitionName="shared_element_view" />
 
     </com.google.android.material.appbar.AppBarLayout>

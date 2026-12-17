@@ -50,7 +50,6 @@ public class ToolbarBaseActivity extends FragmentActivity {
             actionBar.setDisplayHomeAsUpEnabled(true);
             actionBar.setHomeButtonEnabled(true);
             actionBar.setDisplayShowTitleEnabled(true);
-            // We need this to have an always light back arrow
             BlendModeColorFilter filter = new BlendModeColorFilter(
                     ThemeUtils.resolveColor(
                             this,

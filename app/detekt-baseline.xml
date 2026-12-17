@@ -12,7 +12,6 @@
     <ID>LongMethod:AlarmGroupHeader.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun AlarmGroupHeader</ID>
     <ID>LongMethod:AlarmsScreen.kt:@Composable fun AlarmsScreen</ID>
     <ID>LongMethod:AlarmsScreen.kt:@Composable private fun AlarmList</ID>
-    <ID>LongMethod:BedtimeScreen.kt:@Composable private fun BedtimeBody</ID>
     <ID>LongMethod:CitySelectionScreen.kt:@Composable private fun CitySelectionBody</ID>
     <ID>LongMethod:ClockApp.kt:@Composable fun ClockApp</ID>
     <ID>LongMethod:ClockScreen.kt:@Composable private fun ClockBody</ID>

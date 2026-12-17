@@ -18,7 +18,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -84,121 +83,161 @@ private fun BedtimeBody(
     listState: LazyListState,
     onEvent: (BedtimeEvent) -> Unit,
 ) {
-    val bedtime = content.bedtime
-    var pickBedtime by rememberSaveable { mutableStateOf(false) }
-    var pickReminder by rememberSaveable { mutableStateOf(false) }
-    var pickWakeUp by rememberSaveable { mutableStateOf(false) }
-    var introPick by rememberSaveable { mutableStateOf(false) }
-    var pickGoal by rememberSaveable { mutableStateOf(false) }
-
+    val pickers = rememberSaveable(saver = BedtimePickers.Saver) { BedtimePickers() }
     val chooseWakeUp = {
         onEvent(BedtimeEvent.LoadWakeUpChoices)
-        pickWakeUp = true
+        pickers.wakeUp = true
     }
     val actions =
         BedtimeCardActions(
             onStartIntro = {
-                introPick = true
-                pickBedtime = true
+                pickers.intro = true
+                pickers.bedtime = true
             },
-            onPickReminder = { pickReminder = true },
+            onPickReminder = { pickers.reminder = true },
             onChooseWakeUp = chooseWakeUp,
         )
-
-    val onPickGoal = { pickGoal = true }
-    val onPickBedtime = { pickBedtime = true }
     val layout = rememberPvotWindowLayout()
     when {
-        layout.tabletop ->
-            PvotTabletopSplit(
-                top = {
+        layout.tabletop -> BedtimeTabletop(content, padding, listState, onEvent, actions, pickers)
+        layout.twoPane -> BedtimeTwoPane(content, padding, listState, onEvent, actions, pickers)
+        else -> BedtimeColumn(content, padding, listState, onEvent, actions, pickers)
+    }
+    BedtimeDialogs(content, pickers, onEvent, chooseWakeUp)
+}
+
+@Composable
+private fun BedtimeTabletop(
+    content: BedtimeContent,
+    padding: PaddingValues,
+    listState: LazyListState,
+    onEvent: (BedtimeEvent) -> Unit,
+    actions: BedtimeCardActions,
+    pickers: BedtimePickers,
+) {
+    val onPickGoal = { pickers.goal = true }
+    val onPickBedtime = { pickers.bedtime = true }
+    val chooseWakeUp = actions.onChooseWakeUp
+    PvotTabletopSplit(
+        top = {
+            BedtimeDial(
+                content,
+                onEvent,
+                onPickGoal,
+                Modifier.fillMaxSize()
+                    .padding(
+                        top = padding.calculateTopPadding() + PvotSpacing.S,
+                        start = PvotSpacing.L,
+                        end = PvotSpacing.L,
+                        bottom = PvotSpacing.S,
+                    ),
+                fitHeight = true,
+            )
+        },
+        bottom = {
+            PvotScreen(state = listState, contentPadding = screenPadding(PaddingValues())) {
+                item(key = "chips") { BedtimeChips(content, onPickBedtime, chooseWakeUp) }
+                bedtimeIntro(content, actions.onStartIntro)
+                bedtimeCards(content, onEvent, actions)
+            }
+        },
+    )
+}
+
+@Composable
+private fun BedtimeTwoPane(
+    content: BedtimeContent,
+    padding: PaddingValues,
+    listState: LazyListState,
+    onEvent: (BedtimeEvent) -> Unit,
+    actions: BedtimeCardActions,
+    pickers: BedtimePickers,
+) {
+    val onPickGoal = { pickers.goal = true }
+    val onPickBedtime = { pickers.bedtime = true }
+    val chooseWakeUp = actions.onChooseWakeUp
+    PvotTwoPane(
+        first = {
+            BoxWithConstraints(Modifier.fillMaxSize()) {
+                val inset = screenPadding(padding)
+                val visible =
+                    maxHeight - inset.calculateTopPadding() - inset.calculateBottomPadding()
+                Column(
+                    modifier =
+                        Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(inset),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(PvotSpacing.L),
+                ) {
                     BedtimeDial(
                         content,
                         onEvent,
                         onPickGoal,
-                        Modifier.fillMaxSize()
-                            .padding(
-                                top = padding.calculateTopPadding() + PvotSpacing.S,
-                                start = PvotSpacing.L,
-                                end = PvotSpacing.L,
-                                bottom = PvotSpacing.S,
-                            ),
+                        Modifier.fillMaxWidth().heightIn(max = maxOf(visible, DialFitMinHeight)),
                         fitHeight = true,
                     )
-                },
-                bottom = {
-                    PvotScreen(state = listState, contentPadding = screenPadding(PaddingValues())) {
-                        item(key = "chips") { BedtimeChips(content, onPickBedtime, chooseWakeUp) }
-                        bedtimeIntro(content, actions.onStartIntro)
-                        bedtimeCards(content, onEvent, actions)
-                    }
-                },
-            )
-        layout.twoPane ->
-            PvotTwoPane(
-                first = {
-                    BoxWithConstraints(Modifier.fillMaxSize()) {
-                        val inset = screenPadding(padding)
-                        val visible =
-                            maxHeight - inset.calculateTopPadding() - inset.calculateBottomPadding()
-                        Column(
-                            modifier =
-                                Modifier.fillMaxSize()
-                                    .verticalScroll(rememberScrollState())
-                                    .padding(inset),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            verticalArrangement = Arrangement.spacedBy(PvotSpacing.L),
-                        ) {
-                            BedtimeDial(
-                                content,
-                                onEvent,
-                                onPickGoal,
-                                Modifier.fillMaxWidth()
-                                    .heightIn(max = maxOf(visible, DialFitMinHeight)),
-                                fitHeight = true,
-                            )
-                            BedtimeChips(content, onPickBedtime, chooseWakeUp)
-                        }
-                    }
-                },
-                second = {
-                    PvotScreen(state = listState, contentPadding = screenPadding(padding)) {
-                        bedtimeIntro(content, actions.onStartIntro)
-                        bedtimeCards(content, onEvent, actions)
-                    }
-                },
-            )
-        else ->
+                    BedtimeChips(content, onPickBedtime, chooseWakeUp)
+                }
+            }
+        },
+        second = {
             PvotScreen(state = listState, contentPadding = screenPadding(padding)) {
                 bedtimeIntro(content, actions.onStartIntro)
-                item(key = "dial") {
-                    BedtimeDial(content, onEvent, onPickGoal, Modifier.fillMaxWidth())
-                }
-                item(key = "chips") { BedtimeChips(content, onPickBedtime, chooseWakeUp) }
                 bedtimeCards(content, onEvent, actions)
             }
-    }
+        },
+    )
+}
 
+@Composable
+private fun BedtimeColumn(
+    content: BedtimeContent,
+    padding: PaddingValues,
+    listState: LazyListState,
+    onEvent: (BedtimeEvent) -> Unit,
+    actions: BedtimeCardActions,
+    pickers: BedtimePickers,
+) {
+    val onPickGoal = { pickers.goal = true }
+    val onPickBedtime = { pickers.bedtime = true }
+    val chooseWakeUp = actions.onChooseWakeUp
+    PvotScreen(state = listState, contentPadding = screenPadding(padding)) {
+        bedtimeIntro(content, actions.onStartIntro)
+        item(key = "dial") {
+            BedtimeDial(content, onEvent, onPickGoal, Modifier.fillMaxWidth())
+        }
+        item(key = "chips") { BedtimeChips(content, onPickBedtime, chooseWakeUp) }
+        bedtimeCards(content, onEvent, actions)
+    }
+}
+
+@Composable
+private fun BedtimeDialogs(
+    content: BedtimeContent,
+    pickers: BedtimePickers,
+    onEvent: (BedtimeEvent) -> Unit,
+    chooseWakeUp: () -> Unit,
+) {
+    val bedtime = content.bedtime
     PvotTimePickerDialog(
-        visible = pickBedtime,
+        visible = pickers.bedtime,
         initial = LocalTime.of(bedtime.hour, bedtime.minute),
         onDismiss = {
-            pickBedtime = false
-            introPick = false
+            pickers.bedtime = false
+            pickers.intro = false
         },
         onConfirm = {
             onEvent(BedtimeEvent.SetTime(it.hour, it.minute))
-            pickBedtime = false
-            if (introPick) {
-                introPick = false
+            pickers.bedtime = false
+            if (pickers.intro) {
+                pickers.intro = false
                 onEvent(BedtimeEvent.FinishIntro)
                 chooseWakeUp()
             }
         },
     )
     PvotDialog(
-        visible = pickReminder,
-        onDismissRequest = { pickReminder = false },
+        visible = pickers.reminder,
+        onDismissRequest = { pickers.reminder = false },
         title = stringResource(R.string.bedtime_reminder_title),
         actions = {
             REMINDERS.forEach { minutes ->
@@ -206,27 +245,27 @@ private fun BedtimeBody(
                     label = reminderText(minutes),
                     onClick = {
                         onEvent(BedtimeEvent.SetReminder(minutes))
-                        pickReminder = false
+                        pickers.reminder = false
                     },
                 )
             }
         },
     )
     SleepGoalSheet(
-        visible = pickGoal,
+        visible = pickers.goal,
         goalMinutes = bedtime.sleepGoalMinutes,
-        onDismiss = { pickGoal = false },
+        onDismiss = { pickers.goal = false },
         onSelect = {
             onEvent(BedtimeEvent.SetSleepGoal(it))
-            pickGoal = false
+            pickers.goal = false
         },
     )
     WakeUpChooser(
-        visible = pickWakeUp,
+        visible = pickers.wakeUp,
         choices = content.wakeUpChoices,
         order = content.weekdayOrder,
         onEvent = onEvent,
-        onDone = { pickWakeUp = false },
+        onDone = { pickers.wakeUp = false },
     )
 }
 

@@ -154,18 +154,35 @@ private fun ClockBody(
             }
     }
 
+    CityMenuFor(
+        content = content,
+        cityId = menuCityId,
+        visible = menuOpen,
+        onDismiss = { menuOpen = false },
+        onEvent = onEvent,
+    )
+}
+
+@Composable
+private fun CityMenuFor(
+    content: ClockContent,
+    cityId: String?,
+    visible: Boolean,
+    onDismiss: () -> Unit,
+    onEvent: (ClockEvent) -> Unit,
+) {
     val selected = content.selected
-    val shown = selected.firstOrNull { it.id == menuCityId }
+    val shown = selected.firstOrNull { it.id == cityId }
     if (shown != null) {
         CityMenu(
             city = shown,
             index = selected.indexOf(shown),
             last = selected.lastIndex,
-            visible = menuOpen,
-            onDismiss = { menuOpen = false },
+            visible = visible,
+            onDismiss = onDismiss,
             onEvent = {
                 onEvent(it)
-                menuOpen = false
+                onDismiss()
             },
         )
     }

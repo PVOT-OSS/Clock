@@ -9,7 +9,6 @@
     <ID>CyclomaticComplexMethod:SleepDial.kt:@Composable fun SleepDial</ID>
     <ID>CyclomaticComplexMethod:TimerViewModel.kt:TimerViewModel$fun onEvent</ID>
     <ID>LongMethod:ClockApp.kt:@Composable fun ClockApp</ID>
-    <ID>LongMethod:ClockScreen.kt:@Composable private fun ClockBody</ID>
     <ID>LongMethod:ScreensaverSettingsScreen.kt:@Composable private fun ScreensaverSettingsBody</ID>
     <ID>LongMethod:SleepDial.kt:@Composable fun SleepDial</ID>
     <ID>LongMethod:SleepDial.kt:@Composable private fun DialCanvas</ID>

@@ -59,24 +59,19 @@ fun AlarmsScreen(
             context.startActivity(AlarmEditorActivity.intent(context, id))
         }
     }
-    LaunchedEffect(createRequests) {
-        if (viewModel.isNewCreateRequest(createRequests)) open(Alarm.INVALID_ID)
-    }
     var scrollTarget by remember { mutableLongStateOf(Alarm.INVALID_ID) }
-    LaunchedEffect(shownAlarm, alarms) {
-        val known = alarms?.all?.any { it.id == shownAlarm } == true
-        if (known && viewModel.isNewShownAlarm(shownAlarm)) {
-            if (twoPane) open(shownAlarm)
-            scrollTarget = shownAlarm
-        }
-    }
-    LaunchedEffect(twoPane) {
-        val id = selected
-        if (!twoPane && id != null) {
-            selected = null
-            context.startActivity(AlarmEditorActivity.intent(context, id))
-        }
-    }
+    AlarmRequestEffects(
+        alarms = alarms,
+        createRequests = createRequests,
+        shownAlarm = shownAlarm,
+        twoPane = twoPane,
+        selected = selected,
+        isNewCreateRequest = viewModel::isNewCreateRequest,
+        isNewShownAlarm = viewModel::isNewShownAlarm,
+        open = open,
+        onDeselect = { selected = null },
+        onScrollTo = { scrollTarget = it },
+    )
 
     ScreenAction(R.drawable.ic_t_plus, R.string.new_alarm) { open(Alarm.INVALID_ID) }
 
@@ -103,6 +98,53 @@ fun AlarmsScreen(
                 actions = actions,
             )
         }
+    AlarmsPanes(twoPane, selected, session, padding, { selected = null }, list)
+
+    AlarmGroupDialogs(alarms, groups, viewModel::onEvent)
+}
+
+@Composable
+private fun AlarmRequestEffects(
+    alarms: AlarmsContent?,
+    createRequests: Int,
+    shownAlarm: Long,
+    twoPane: Boolean,
+    selected: Long?,
+    isNewCreateRequest: (Int) -> Boolean,
+    isNewShownAlarm: (Long) -> Boolean,
+    open: (Long) -> Unit,
+    onDeselect: () -> Unit,
+    onScrollTo: (Long) -> Unit,
+) {
+    val context = LocalContext.current
+    LaunchedEffect(createRequests) {
+        if (isNewCreateRequest(createRequests)) open(Alarm.INVALID_ID)
+    }
+    LaunchedEffect(shownAlarm, alarms) {
+        val known = alarms?.all?.any { it.id == shownAlarm } == true
+        if (known && isNewShownAlarm(shownAlarm)) {
+            if (twoPane) open(shownAlarm)
+            onScrollTo(shownAlarm)
+        }
+    }
+    LaunchedEffect(twoPane) {
+        val id = selected
+        if (!twoPane && id != null) {
+            onDeselect()
+            context.startActivity(AlarmEditorActivity.intent(context, id))
+        }
+    }
+}
+
+@Composable
+private fun AlarmsPanes(
+    twoPane: Boolean,
+    selected: Long?,
+    session: Int,
+    padding: PaddingValues,
+    onCloseEditor: () -> Unit,
+    list: @Composable () -> Unit,
+) {
     if (twoPane) {
         PvotTwoPane(
             first = list,
@@ -116,7 +158,7 @@ fun AlarmsScreen(
                             alarmId = id,
                             session = session,
                             contentPadding = screenPadding(padding),
-                            onClose = { selected = null },
+                            onClose = onCloseEditor,
                         )
                     }
                 }
@@ -125,8 +167,6 @@ fun AlarmsScreen(
     } else {
         list()
     }
-
-    AlarmGroupDialogs(alarms, groups, viewModel::onEvent)
 }
 
 @Composable

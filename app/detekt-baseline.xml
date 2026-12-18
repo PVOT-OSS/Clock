@@ -8,7 +8,6 @@
     <ID>CyclomaticComplexMethod:HandleUris.kt:HandleUris$private fun handle</ID>
     <ID>CyclomaticComplexMethod:SleepDial.kt:@Composable fun SleepDial</ID>
     <ID>CyclomaticComplexMethod:TimerViewModel.kt:TimerViewModel$fun onEvent</ID>
-    <ID>LongMethod:AlarmsScreen.kt:@Composable fun AlarmsScreen</ID>
     <ID>LongMethod:CitySelectionScreen.kt:@Composable private fun CitySelectionBody</ID>
     <ID>LongMethod:ClockApp.kt:@Composable fun ClockApp</ID>
     <ID>LongMethod:ClockScreen.kt:@Composable private fun ClockBody</ID>
@@ -52,7 +51,6 @@
     <ID>MatchingDeclarationName:Snackbars.kt:ClockSnackbars</ID>
     <ID>ModifierMissing:AlarmGroupDialogs.kt:@Composable fun GroupActionsSheet</ID>
     <ID>ModifierMissing:AlarmGroupDialogs.kt:@Composable fun GroupNameDialog</ID>
-    <ID>ModifierMissing:AlarmsScreen.kt:@Composable fun AlarmsScreen</ID>
     <ID>ModifierMissing:ClockApp.kt:@Composable fun ClockApp</ID>
     <ID>ModifierMissing:StopwatchScreen.kt:@Composable fun LapRow</ID>
     <ID>ModifierMissing:TimerPresets.kt:@Composable fun PresetActionsSheet</ID>

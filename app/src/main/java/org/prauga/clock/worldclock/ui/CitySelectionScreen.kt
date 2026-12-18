@@ -99,15 +99,10 @@ private fun CitySelectionBody(
         verticalArrangement = Arrangement.Top,
         state = state,
         actions = {
-            PvotTopBarAction(
-                icon = painterResource(R.drawable.ic_t_arrows_sort),
-                contentDescription = sortLabel,
-                onClick = { onEvent(CitySelectionEvent.ToggleSort) },
-            )
-            PvotTopBarAction(
-                icon = painterResource(R.drawable.ic_t_map_pin_plus),
-                contentDescription = stringResource(R.string.add_place),
-                onClick = { addingPlace = true },
+            CityPickerActions(
+                sortLabel = sortLabel,
+                onToggleSort = { onEvent(CitySelectionEvent.ToggleSort) },
+                onAddPlace = { addingPlace = true },
             )
         },
         listOverlay = {
@@ -137,40 +132,7 @@ private fun CitySelectionBody(
             }
         }
         items(sections, key = { if (content.query.isBlank()) it.index else "results" }) { section ->
-            PvotCenteredContent {
-                PvotListGroup(
-                    title =
-                        when {
-                            query.isNotBlank() -> null
-                            section.selected -> selectedLabel
-                            else -> section.index
-                        },
-                    modifier = Modifier.padding(bottom = PvotSpacing.L),
-                ) {
-                    section.cities.forEach { city ->
-                        item {
-                            val on = city in content.checked
-                            PvotListRow(
-                                title = city.name,
-                                supportingText = timeIn(city.timeZone, twentyFour),
-                                selected = on,
-                                trailing =
-                                    if (on) {
-                                        {
-                                            Icon(
-                                                painterResource(R.drawable.ic_t_check),
-                                                contentDescription = null,
-                                            )
-                                        }
-                                    } else {
-                                        null
-                                    },
-                                onClick = { onEvent(CitySelectionEvent.Toggle(city)) },
-                            )
-                        }
-                    }
-                }
-            }
+            CitySectionGroup(section, content, selectedLabel, twentyFour, onEvent)
         }
     }
 
@@ -182,6 +144,65 @@ private fun CitySelectionBody(
             addingPlace = false
         },
     )
+}
+
+@Composable
+private fun CityPickerActions(sortLabel: String, onToggleSort: () -> Unit, onAddPlace: () -> Unit) {
+    PvotTopBarAction(
+        icon = painterResource(R.drawable.ic_t_arrows_sort),
+        contentDescription = sortLabel,
+        onClick = onToggleSort,
+    )
+    PvotTopBarAction(
+        icon = painterResource(R.drawable.ic_t_map_pin_plus),
+        contentDescription = stringResource(R.string.add_place),
+        onClick = onAddPlace,
+    )
+}
+
+@Composable
+private fun CitySectionGroup(
+    section: CitySection,
+    content: CitySelectionContent,
+    selectedLabel: String,
+    twentyFour: Boolean,
+    onEvent: (CitySelectionEvent) -> Unit,
+) {
+    val query = content.query
+    PvotCenteredContent {
+        PvotListGroup(
+            title =
+                when {
+                    query.isNotBlank() -> null
+                    section.selected -> selectedLabel
+                    else -> section.index
+                },
+            modifier = Modifier.padding(bottom = PvotSpacing.L),
+        ) {
+            section.cities.forEach { city ->
+                item {
+                    val on = city in content.checked
+                    PvotListRow(
+                        title = city.name,
+                        supportingText = timeIn(city.timeZone, twentyFour),
+                        selected = on,
+                        trailing =
+                            if (on) {
+                                {
+                                    Icon(
+                                        painterResource(R.drawable.ic_t_check),
+                                        contentDescription = null,
+                                    )
+                                }
+                            } else {
+                                null
+                            },
+                        onClick = { onEvent(CitySelectionEvent.Toggle(city)) },
+                    )
+                }
+            }
+        }
+    }
 }
 
 private fun timeIn(zone: TimeZone, twentyFour: Boolean): String {

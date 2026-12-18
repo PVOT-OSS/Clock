@@ -8,10 +8,7 @@
     <ID>CyclomaticComplexMethod:HandleUris.kt:HandleUris$private fun handle</ID>
     <ID>CyclomaticComplexMethod:SleepDial.kt:@Composable fun SleepDial</ID>
     <ID>CyclomaticComplexMethod:TimerViewModel.kt:TimerViewModel$fun onEvent</ID>
-    <ID>LongMethod:AlarmDialogs.kt:@OptIn(ExperimentalMaterial3Api::class) @Composable fun AlarmDateDialog</ID>
-    <ID>LongMethod:AlarmGroupHeader.kt:@OptIn(ExperimentalFoundationApi::class) @Composable fun AlarmGroupHeader</ID>
     <ID>LongMethod:AlarmsScreen.kt:@Composable fun AlarmsScreen</ID>
-    <ID>LongMethod:AlarmsScreen.kt:@Composable private fun AlarmList</ID>
     <ID>LongMethod:CitySelectionScreen.kt:@Composable private fun CitySelectionBody</ID>
     <ID>LongMethod:ClockApp.kt:@Composable fun ClockApp</ID>
     <ID>LongMethod:ClockScreen.kt:@Composable private fun ClockBody</ID>
@@ -65,7 +62,7 @@
     <ID>ModifierWithoutDefault:AlarmRinging.kt:modifier: Modifier</ID>
     <ID>ModifierWithoutDefault:SleepDial.kt:modifier: Modifier</ID>
     <ID>ModifierWithoutDefault:TimerPresets.kt:modifier: Modifier</ID>
-    <ID>ParameterNaming:AlarmsScreen.kt:onScrolled: () -&gt; Unit</ID>
+    <ID>ParameterNaming:AlarmList.kt:onScrolled: () -&gt; Unit</ID>
     <ID>ParameterNaming:StopwatchScreen.kt:onShowSaved: (() -&gt; Unit)?</ID>
     <ID>ReturnCount:AlarmCard.kt:private fun summary: String</ID>
     <ID>ReturnCount:BedtimeScheduler.kt:BedtimeScheduler$private fun nextReminder: Calendar?</ID>

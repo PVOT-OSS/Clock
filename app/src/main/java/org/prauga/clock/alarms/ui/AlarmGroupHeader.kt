@@ -45,17 +45,6 @@ fun AlarmGroupHeader(
     val group = section.group
     val rotation by
         animateFloatAsState(if (group.collapsed) COLLAPSED_ANGLE else 0f, label = "groupArrow")
-    val summary =
-        if (section.alarms.isEmpty()) {
-            stringResource(R.string.alarm_group_empty)
-        } else {
-            pluralStringResource(
-                R.plurals.alarm_group_summary,
-                section.alarms.size,
-                section.enabledCount,
-                section.alarms.size,
-            )
-        }
     val switchLabel = stringResource(R.string.alarm_group_switch, group.name)
     Row(
         modifier = modifier.fillMaxWidth().padding(end = PvotSpacing.L),
@@ -89,25 +78,41 @@ fun AlarmGroupHeader(
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.rotate(rotation),
             )
-            Column(Modifier.weight(1f).semantics(mergeDescendants = true) { heading() }) {
-                Text(
-                    group.name,
-                    style = MaterialTheme.typography.titleMedium,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                Text(
-                    summary,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+            GroupTitle(section, Modifier.weight(1f))
         }
         PvotSwitch(
             checked = section.anyOn,
             onCheckedChange = { onEvent(AlarmEvent.SetGroupEnabled(group.id, it)) },
             enabled = section.alarms.isNotEmpty(),
             modifier = Modifier.semantics { contentDescription = switchLabel },
+        )
+    }
+}
+
+@Composable
+private fun GroupTitle(section: AlarmGroupSection, modifier: Modifier = Modifier) {
+    val summary =
+        if (section.alarms.isEmpty()) {
+            stringResource(R.string.alarm_group_empty)
+        } else {
+            pluralStringResource(
+                R.plurals.alarm_group_summary,
+                section.alarms.size,
+                section.enabledCount,
+                section.alarms.size,
+            )
+        }
+    Column(modifier.semantics(mergeDescendants = true) { heading() }) {
+        Text(
+            section.group.name,
+            style = MaterialTheme.typography.titleMedium,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+            summary,
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

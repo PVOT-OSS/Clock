@@ -19,6 +19,7 @@ ktfmt = "0.64"
 lifecycle = "2.11.0"
 loader = "1.1.0"
 material = "1.14.0"
+pvot = "1.2.0"
 recyclerview = "1.4.0"
 robolectric = "4.17"
 spotless = "8.11.0"
@@ -47,9 +48,9 @@ compose-rules-detekt = { module = "io.nlopez.compose.rules:detekt", version.ref 
 junit = { module = "junit:junit", version.ref = "junit" }
 konsist = { module = "com.lemonappdev:konsist", version.ref = "konsist" }
 kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
-pvot-core-ui = { module = "com.prauga.pvot:core-ui" }
-pvot-design-system = { module = "com.prauga.pvot:design-system" }
-pvot-design-system-views = { module = "com.prauga.pvot:design-system-views" }
+pvot-core-ui = { group = "com.prauga.pvot", name = "core-ui", version.ref = "pvot" }
+pvot-design-system = { group = "com.prauga.pvot", name = "design-system", version.ref = "pvot" }
+pvot-design-system-views = { group = "com.prauga.pvot", name = "design-system-views", version.ref = "pvot" }
 robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
 material = { module = "com.google.android.material:material", version.ref = "material" }
 
@@ -59,5 +60,4 @@ dependency-guard = { id = "com.dropbox.dependency-guard", version.ref = "depende
 detekt = { id = "dev.detekt", version.ref = "detekt" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
-pvot-android-compose = { id = "pvot.android.compose" }
 spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

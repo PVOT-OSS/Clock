@@ -112,6 +112,9 @@ androidx.window:window:1.5.0
 com.google.android.material:material:1.14.0
 com.google.errorprone:error_prone_annotations:2.15.0
 com.google.guava:listenablefuture:1.0
+com.prauga.pvot:core-ui:1.2.0
+com.prauga.pvot:design-system-views:1.2.0
+com.prauga.pvot:design-system:1.2.0
 org.jetbrains.kotlin:kotlin-bom:1.8.22
 org.jetbrains.kotlin:kotlin-stdlib:2.4.21
 org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0

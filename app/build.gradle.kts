@@ -5,11 +5,18 @@
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.pvot.android.compose)
+    alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.dependency.guard)
 }
 
 dependencyGuard { configuration("releaseRuntimeClasspath") { tree = true } }
+
+// The baselines record PvotLib from Maven; a source build in PvotLib/ resolves differently.
+val pvotLibFromSource = rootProject.file("PvotLib/settings.gradle.kts").exists()
+
+tasks
+    .matching { it.name.startsWith("dependencyGuard") || it.name.startsWith("dependencyTreeDiff") }
+    .configureEach { enabled = !pvotLibFromSource }
 
 val versionMajor = rootProject.extra["versionMajor"] as Int
 val versionMinor = rootProject.extra["versionMinor"] as Int
@@ -46,7 +53,10 @@ android {
 
     androidResources { generateLocaleConfig = true }
 
-    buildFeatures { buildConfig = true }
+    buildFeatures {
+        buildConfig = true
+        compose = true
+    }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
@@ -67,6 +77,9 @@ android {
 }
 
 dependencies {
+    implementation(platform(libs.androidx.compose.bom))
+    implementation(libs.androidx.compose.ui.tooling.preview)
+    debugImplementation(libs.androidx.compose.ui.tooling)
     implementation(libs.material)
     implementation(libs.androidx.appcompat)
     implementation(libs.androidx.core)

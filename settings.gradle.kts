@@ -4,7 +4,6 @@
  */
 
 pluginManagement {
-    includeBuild("PvotLib/build-logic")
     repositories {
         gradlePluginPortal()
         google()
@@ -17,20 +16,16 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        maven("https://pvot-oss.github.io/PvotLib/maven") {
+            content { includeGroup("com.prauga.pvot") }
+        }
     }
 }
 
 rootProject.name = "Clock"
 
-includeBuild("PvotLib") {
-    dependencySubstitution {
-        substitute(module("com.prauga.pvot:design-system")).using(project(":design-system"))
-        substitute(module("com.prauga.pvot:core-ui")).using(project(":core-ui"))
-        substitute(module("com.prauga.pvot:design-system-views"))
-            .using(project(":design-system-views"))
-    }
-}
-
 include(":app")
 
 include(":quality:konsist")
+
+if (file("PvotLib/settings.gradle.kts").exists()) includeBuild("PvotLib")

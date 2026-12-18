@@ -53,14 +53,17 @@ your device. See the [Privacy Policy](PrivacyPolicy.md).
 
 ## Building
 
-You need JDK 21 and the Android SDK (`ANDROID_HOME` set). The design system comes in as a git
-submodule:
+You need JDK 21 and the Android SDK (`ANDROID_HOME` set). [PvotLib](https://github.com/PVOT-OSS/PvotLib)
+comes from its Maven repository:
 
 ```sh
-git clone --recurse-submodules https://github.com/PVOT-OSS/Clock
+git clone https://github.com/PVOT-OSS/Clock
 cd Clock
 ./gradlew assembleDebug
 ```
+
+To try changes to PvotLib, run `git submodule update --init`; the `PvotLib/` submodule is then built from
+source in place of the Maven release, and dependencyGuard is skipped.
 
 The APK is written to `app/build/outputs/apk/debug/`. Debug builds install alongside the release
 as `org.prauga.clock.dev`.

@@ -87,11 +87,6 @@ private fun CitySelectionBody(
         }
     val state = rememberLazyListState()
     val twentyFour = DateFormat.is24HourFormat(context)
-    val sortLabel =
-        stringResource(
-            if (content.sortedByName) R.string.menu_item_sort_by_gmt_offset
-            else R.string.menu_item_sort_by_name
-        )
 
     PvotSubScreen(
         title = stringResource(R.string.cities_activity_title),
@@ -100,7 +95,7 @@ private fun CitySelectionBody(
         state = state,
         actions = {
             CityPickerActions(
-                sortLabel = sortLabel,
+                sortedByName = content.sortedByName,
                 onToggleSort = { onEvent(CitySelectionEvent.ToggleSort) },
                 onAddPlace = { addingPlace = true },
             )
@@ -119,18 +114,7 @@ private fun CitySelectionBody(
             }
         },
     ) {
-        item(key = "search") {
-            PvotCenteredContent {
-                PvotTextField(
-                    value = query,
-                    onValueChange = { onEvent(CitySelectionEvent.Search(it)) },
-                    placeholder = stringResource(R.string.search_cities),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    modifier = Modifier.fillMaxWidth().padding(bottom = PvotSpacing.M),
-                )
-            }
-        }
+        item(key = "search") { CitySearchField(query, onEvent) }
         items(sections, key = { if (content.query.isBlank()) it.index else "results" }) { section ->
             CitySectionGroup(section, content, selectedLabel, twentyFour, onEvent)
         }
@@ -147,7 +131,16 @@ private fun CitySelectionBody(
 }
 
 @Composable
-private fun CityPickerActions(sortLabel: String, onToggleSort: () -> Unit, onAddPlace: () -> Unit) {
+private fun CityPickerActions(
+    sortedByName: Boolean,
+    onToggleSort: () -> Unit,
+    onAddPlace: () -> Unit,
+) {
+    val sortLabel =
+        stringResource(
+            if (sortedByName) R.string.menu_item_sort_by_gmt_offset
+            else R.string.menu_item_sort_by_name
+        )
     PvotTopBarAction(
         icon = painterResource(R.drawable.ic_t_arrows_sort),
         contentDescription = sortLabel,
@@ -158,6 +151,20 @@ private fun CityPickerActions(sortLabel: String, onToggleSort: () -> Unit, onAdd
         contentDescription = stringResource(R.string.add_place),
         onClick = onAddPlace,
     )
+}
+
+@Composable
+private fun CitySearchField(query: String, onEvent: (CitySelectionEvent) -> Unit) {
+    PvotCenteredContent {
+        PvotTextField(
+            value = query,
+            onValueChange = { onEvent(CitySelectionEvent.Search(it)) },
+            placeholder = stringResource(R.string.search_cities),
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            modifier = Modifier.fillMaxWidth().padding(bottom = PvotSpacing.M),
+        )
+    }
 }
 
 @Composable

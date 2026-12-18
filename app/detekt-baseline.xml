@@ -8,7 +8,6 @@
     <ID>CyclomaticComplexMethod:HandleUris.kt:HandleUris$private fun handle</ID>
     <ID>CyclomaticComplexMethod:SleepDial.kt:@Composable fun SleepDial</ID>
     <ID>CyclomaticComplexMethod:TimerViewModel.kt:TimerViewModel$fun onEvent</ID>
-    <ID>LongMethod:CitySelectionScreen.kt:@Composable private fun CitySelectionBody</ID>
     <ID>LongMethod:ClockApp.kt:@Composable fun ClockApp</ID>
     <ID>LongMethod:ClockScreen.kt:@Composable private fun ClockBody</ID>
     <ID>LongMethod:ScreensaverSettingsScreen.kt:@Composable private fun ScreensaverSettingsBody</ID>

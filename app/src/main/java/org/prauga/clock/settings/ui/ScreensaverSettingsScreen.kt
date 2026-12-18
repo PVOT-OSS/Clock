@@ -65,9 +65,54 @@ private fun ScreensaverSettingsBody(
     onBack: () -> Unit,
     onEvent: (ScreensaverEvent) -> Unit,
 ) {
-    val context = LocalContext.current
     var open by remember { mutableStateOf<ListSetting?>(null) }
     var shown by remember { mutableStateOf<ListSetting?>(null) }
+    val choose = { setting: ListSetting ->
+        open = setting
+        shown = setting
+    }
+
+    PvotSubScreen(stringResource(R.string.screensaver_settings), onBack) {
+        item { SaverClockGroup(content, choose, onEvent) }
+        item { SaverNightGroup(content, choose, onEvent) }
+    }
+
+    val sheet = shown
+    if (sheet != null) {
+        PvotChoiceSheet(
+            visible = open != null,
+            title = stringResource(sheet.title),
+            entries = sheet.entries,
+            selected = sheet.values.indexOf(content.value(sheet.key)),
+            onDismiss = { open = null },
+            onSelect = { index ->
+                onEvent(ScreensaverEvent.SetString(sheet.key, sheet.values[index]))
+                open = null
+            },
+        )
+    }
+}
+
+private fun ScreensaverContent.value(key: String): String? =
+    when (key) {
+        KEY_CLOCK_STYLE -> style
+        KEY_CLOCK_COLOR -> color
+        KEY_NIGHT_MODE_COLOR -> nightModeColor
+        else -> null
+    }
+
+private fun ScreensaverContent.entry(setting: ListSetting): String {
+    val index = setting.values.indexOf(value(setting.key))
+    return if (index >= 0) setting.entries[index] else ""
+}
+
+@Composable
+private fun SaverClockGroup(
+    content: ScreensaverContent,
+    choose: (ListSetting) -> Unit,
+    onEvent: (ScreensaverEvent) -> Unit,
+) {
+    val context = LocalContext.current
     val style =
         list(
             KEY_CLOCK_STYLE,
@@ -84,6 +129,48 @@ private fun ScreensaverSettingsBody(
             R.array.clock_color_values,
             stringResource(R.string.default_clock_color),
         )
+    val switch = { key: String, value: Boolean -> onEvent(ScreensaverEvent.SetBoolean(key, value)) }
+    PvotListGroup {
+        item {
+            PvotPreferenceRow(
+                title = stringResource(style.title),
+                value = content.entry(style),
+                onClick = { choose(style) },
+            )
+        }
+        item {
+            PvotPreferenceRow(
+                title = stringResource(color.title),
+                value = content.entry(color),
+                onClick = { choose(color) },
+            )
+        }
+        if (content.digital) {
+            item {
+                PvotSwitchRow(
+                    title = stringResource(R.string.bold_text_title),
+                    checked = content.boldText,
+                    onCheckedChange = { switch(KEY_BOLD_TEXT, it) },
+                )
+            }
+            item {
+                PvotSwitchRow(
+                    title = stringResource(R.string.show_ampm_title),
+                    checked = content.showAmPm,
+                    enabled = !DateFormat.is24HourFormat(context),
+                    onCheckedChange = { switch(KEY_SHOW_AMPM, it) },
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun SaverNightGroup(
+    content: ScreensaverContent,
+    choose: (ListSetting) -> Unit,
+    onEvent: (ScreensaverEvent) -> Unit,
+) {
     val nightColor =
         list(
             KEY_NIGHT_MODE_COLOR,
@@ -92,107 +179,38 @@ private fun ScreensaverSettingsBody(
             R.array.clock_color_values,
             stringResource(R.string.default_clock_color),
         )
-    val values =
-        mapOf(
-            style.key to content.style,
-            color.key to content.color,
-            nightColor.key to content.nightModeColor,
-        )
-    fun entry(setting: ListSetting): String {
-        val index = setting.values.indexOf(values[setting.key])
-        return if (index >= 0) setting.entries[index] else ""
-    }
-    val choose = { setting: ListSetting ->
-        open = setting
-        shown = setting
-    }
     val switch = { key: String, value: Boolean -> onEvent(ScreensaverEvent.SetBoolean(key, value)) }
-
-    PvotSubScreen(stringResource(R.string.screensaver_settings), onBack) {
+    PvotListGroup(title = stringResource(R.string.night_mode_title)) {
         item {
-            PvotListGroup {
-                item {
-                    PvotPreferenceRow(
-                        title = stringResource(style.title),
-                        value = entry(style),
-                        onClick = { choose(style) },
-                    )
-                }
-                item {
-                    PvotPreferenceRow(
-                        title = stringResource(color.title),
-                        value = entry(color),
-                        onClick = { choose(color) },
-                    )
-                }
-                if (content.digital) {
-                    item {
-                        PvotSwitchRow(
-                            title = stringResource(R.string.bold_text_title),
-                            checked = content.boldText,
-                            onCheckedChange = { switch(KEY_BOLD_TEXT, it) },
-                        )
-                    }
-                    item {
-                        PvotSwitchRow(
-                            title = stringResource(R.string.show_ampm_title),
-                            checked = content.showAmPm,
-                            enabled = !DateFormat.is24HourFormat(context),
-                            onCheckedChange = { switch(KEY_SHOW_AMPM, it) },
-                        )
-                    }
-                }
-            }
+            PvotSwitchRow(
+                title = stringResource(R.string.night_mode_enabled_title),
+                summary = stringResource(R.string.night_mode_summary),
+                checked = content.nightMode,
+                onCheckedChange = { switch(KEY_NIGHT_MODE, it) },
+            )
         }
         item {
-            PvotListGroup(title = stringResource(R.string.night_mode_title)) {
-                item {
-                    PvotSwitchRow(
-                        title = stringResource(R.string.night_mode_enabled_title),
-                        summary = stringResource(R.string.night_mode_summary),
-                        checked = content.nightMode,
-                        onCheckedChange = { switch(KEY_NIGHT_MODE, it) },
-                    )
-                }
-                item {
-                    PvotSwitchRow(
-                        title = stringResource(R.string.night_mode_dnd_title),
-                        summary = stringResource(R.string.night_mode_dnd_summary),
-                        checked = content.nightModeDnd,
-                        enabled = content.nightMode,
-                        onCheckedChange = { switch(KEY_NIGHT_MODE_DND, it) },
-                    )
-                }
-                item {
-                    PvotPreferenceRow(
-                        title = stringResource(nightColor.title),
-                        value = entry(nightColor),
-                        enabled = content.nightMode,
-                        onClick = { choose(nightColor) },
-                    )
-                }
-                item {
-                    BrightnessRow(content.nightModeBrightness, content.nightMode) {
-                        onEvent(ScreensaverEvent.SetBrightness(it))
-                    }
-                }
+            PvotSwitchRow(
+                title = stringResource(R.string.night_mode_dnd_title),
+                summary = stringResource(R.string.night_mode_dnd_summary),
+                checked = content.nightModeDnd,
+                enabled = content.nightMode,
+                onCheckedChange = { switch(KEY_NIGHT_MODE_DND, it) },
+            )
+        }
+        item {
+            PvotPreferenceRow(
+                title = stringResource(nightColor.title),
+                value = content.entry(nightColor),
+                enabled = content.nightMode,
+                onClick = { choose(nightColor) },
+            )
+        }
+        item {
+            BrightnessRow(content.nightModeBrightness, content.nightMode) {
+                onEvent(ScreensaverEvent.SetBrightness(it))
             }
         }
-    }
-
-    val sheet = shown
-    if (sheet != null) {
-        PvotChoiceSheet(
-            visible = open != null,
-            title = stringResource(sheet.title),
-            entries = sheet.entries,
-            selected = sheet.values.indexOf(values[sheet.key]),
-            onDismiss = { open = null },
-            onSelect = { index ->
-                onEvent(ScreensaverEvent.SetString(sheet.key, sheet.values[index]))
-                open = null
-            },
-        )
     }
 }
 

@@ -6,7 +6,6 @@
     <ID>CyclomaticComplexMethod:BedtimeViewModel.kt:BedtimeViewModel$fun onEvent</ID>
     <ID>CyclomaticComplexMethod:HandleUris.kt:HandleUris$private fun handle</ID>
     <ID>CyclomaticComplexMethod:TimerViewModel.kt:TimerViewModel$fun onEvent</ID>
-    <ID>LongMethod:ScreensaverSettingsScreen.kt:@Composable private fun ScreensaverSettingsBody</ID>
     <ID>MagicNumber:AlarmDates.kt:AlarmDates$1000</ID>
     <ID>MagicNumber:AlarmGroups.kt:AlarmGroups$3</ID>
     <ID>MagicNumber:AlarmReliability.kt:AlarmReliability$4</ID>

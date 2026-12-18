@@ -7,7 +7,9 @@ package org.prauga.clock
 
 import android.content.Intent
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -18,6 +20,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.MutableIntState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -48,6 +51,7 @@ import org.prauga.clock.alarms.ui.AlarmsScreen
 import org.prauga.clock.bedtime.ui.BedtimeScreen
 import org.prauga.clock.common.ClockSnackbars
 import org.prauga.clock.common.LocalTabActionSlot
+import org.prauga.clock.common.TabAction
 import org.prauga.clock.common.TabActionSlot
 import org.prauga.clock.settings.SettingsActivity
 import org.prauga.clock.stopwatch.ui.StopwatchScreen
@@ -69,17 +73,66 @@ private val NAV_TABS =
 @Composable
 fun ClockApp(timerSetupRequests: Int, createAlarmRequests: Int, shownAlarm: Long) {
     val model = UiDataModel.getUiDataModel()
-    var selected by rememberSaveable { mutableIntStateOf(model.selectedTab.ordinal) }
-    DisposableEffect(Unit) {
-        val listener = TabListener { selected = it.ordinal }
-        model.addTabListener(listener)
-        selected = model.selectedTab.ordinal
-        onDispose { model.removeTabListener(listener) }
-    }
+    var selected by rememberSelectedTab(model)
     val tab = Tab.entries[selected]
     val context = LocalContext.current
     val listStates = Tab.entries.map { rememberLazyListState() }
     val listState = listStates[selected]
+    val fold = rememberTabFold(selected, listState)
+    val snackbars = remember { SnackbarHostState() }
+    ClockSnackbarEffect(snackbars)
+    val actions = remember { TabActionSlot() }
+    val action = actions.action
+    val tabs = navTabs(selected, action)
+    val short = rememberPvotWindowLayout().height == PvotWindowHeight.Compact
+    val navSizes = LocalPvotNavBarSizes.current
+    CompositionLocalProvider(
+        LocalPvotNavBarSizes provides
+            if (short) navSizes.copy(barHeight = navSizes.compactBarHeight) else navSizes
+    ) {
+        PvotScreenScaffold(
+            topBar = { ClockTopBar(tab, fold.compact) },
+            bottomBar = {
+                PvotNavBar(
+                    selectedTab = selected,
+                    onTabClick = {
+                        if (it == selected && action != null) {
+                            action.onClick()
+                        } else {
+                            selected = it
+                            model.setSelectedTab(Tab.entries[it])
+                        }
+                    },
+                    tabs = tabs,
+                    compact = short,
+                    modifier = Modifier.widthIn(max = PvotAdaptiveDefaults.ContentMaxWidth),
+                )
+            },
+            snackbarHost = { PvotSnackbarHost(snackbars) },
+        ) { padding ->
+            CompositionLocalProvider(
+                LocalContentColor provides MaterialTheme.colorScheme.onBackground,
+                LocalTabActionSlot provides actions,
+            ) {
+                Box(Modifier.nestedScroll(fold.connection)) {
+                    TabContent(
+                        tab,
+                        padding,
+                        listState,
+                        timerSetupRequests,
+                        createAlarmRequests,
+                        shownAlarm,
+                    )
+                }
+            }
+        }
+    }
+}
+
+private class TabFold(val compact: Boolean, val connection: NestedScrollConnection)
+
+@Composable
+private fun rememberTabFold(selected: Int, listState: LazyListState): TabFold {
     val listScrolled by
         remember(listState) {
             derivedStateOf {
@@ -104,9 +157,11 @@ fun ClockApp(timerSetupRequests: Int, createAlarmRequests: Int, shownAlarm: Long
         }
     val listShown by
         remember(listState) { derivedStateOf { listState.layoutInfo.totalItemsCount > 0 } }
-    val compact = if (listShown) listScrolled else nestedScrolled
+    return TabFold(if (listShown) listScrolled else nestedScrolled, foldOnScroll)
+}
 
-    val snackbars = remember { SnackbarHostState() }
+@Composable
+private fun ClockSnackbarEffect(snackbars: SnackbarHostState) {
     LaunchedEffect(snackbars) {
         ClockSnackbars.messages.collectLatest { message ->
             if (message != null) {
@@ -121,9 +176,10 @@ fun ClockApp(timerSetupRequests: Int, createAlarmRequests: Int, shownAlarm: Long
             }
         }
     }
-    val actions = remember { TabActionSlot() }
-    val action = actions.action
-    val tabs = NAV_TABS.mapIndexed { index, item ->
+}
+
+private fun navTabs(selected: Int, action: TabAction?): List<PvotTabItem> =
+    NAV_TABS.mapIndexed { index, item ->
         if (index == selected && action != null) {
             item.copy(
                 expandedIconRes = action.icon,
@@ -135,62 +191,51 @@ fun ClockApp(timerSetupRequests: Int, createAlarmRequests: Int, shownAlarm: Long
         }
     }
 
-    val short = rememberPvotWindowLayout().height == PvotWindowHeight.Compact
-    val navSizes = LocalPvotNavBarSizes.current
-    CompositionLocalProvider(
-        LocalPvotNavBarSizes provides
-            if (short) navSizes.copy(barHeight = navSizes.compactBarHeight) else navSizes
-    ) {
-        PvotScreenScaffold(
-            topBar = {
-                PvotTopBar(
-                    title = stringResource(tab.labelResId),
-                    compact = compact,
-                    inlineTitle = true,
-                    actions = {
-                        PvotTopBarAction(
-                            icon = painterResource(R.drawable.ic_t_settings),
-                            contentDescription = stringResource(R.string.settings),
-                            onClick = {
-                                context.startActivity(Intent(context, SettingsActivity::class.java))
-                            },
-                        )
-                    },
-                )
-            },
-            bottomBar = {
-                PvotNavBar(
-                    selectedTab = selected,
-                    onTabClick = {
-                        if (it == selected && action != null) {
-                            action.onClick()
-                        } else {
-                            selected = it
-                            model.setSelectedTab(Tab.entries[it])
-                        }
-                    },
-                    tabs = tabs,
-                    compact = short,
-                    modifier = Modifier.widthIn(max = PvotAdaptiveDefaults.ContentMaxWidth),
-                )
-            },
-            snackbarHost = { PvotSnackbarHost(snackbars) },
-        ) { padding ->
-            CompositionLocalProvider(
-                LocalContentColor provides MaterialTheme.colorScheme.onBackground,
-                LocalTabActionSlot provides actions,
-            ) {
-                Box(Modifier.nestedScroll(foldOnScroll)) {
-                    when (tab) {
-                        Tab.CLOCKS -> ClockScreen(padding, listState)
-                        Tab.STOPWATCH -> StopwatchScreen(padding, listState)
-                        Tab.TIMERS -> TimerScreen(padding, listState, timerSetupRequests)
-                        Tab.ALARMS ->
-                            AlarmsScreen(padding, listState, createAlarmRequests, shownAlarm)
-                        Tab.BEDTIME -> BedtimeScreen(padding, listState)
-                    }
-                }
-            }
-        }
+@Composable
+private fun TabContent(
+    tab: Tab,
+    padding: PaddingValues,
+    listState: LazyListState,
+    timerSetupRequests: Int,
+    createAlarmRequests: Int,
+    shownAlarm: Long,
+) {
+    when (tab) {
+        Tab.CLOCKS -> ClockScreen(padding, listState)
+        Tab.STOPWATCH -> StopwatchScreen(padding, listState)
+        Tab.TIMERS -> TimerScreen(padding, listState, timerSetupRequests)
+        Tab.ALARMS -> AlarmsScreen(padding, listState, createAlarmRequests, shownAlarm)
+        Tab.BEDTIME -> BedtimeScreen(padding, listState)
     }
+}
+
+@Composable
+private fun ClockTopBar(tab: Tab, compact: Boolean) {
+    val context = LocalContext.current
+    PvotTopBar(
+        title = stringResource(tab.labelResId),
+        compact = compact,
+        inlineTitle = true,
+        actions = {
+            PvotTopBarAction(
+                icon = painterResource(R.drawable.ic_t_settings),
+                contentDescription = stringResource(R.string.settings),
+                onClick = {
+                    context.startActivity(Intent(context, SettingsActivity::class.java))
+                },
+            )
+        },
+    )
+}
+
+@Composable
+private fun rememberSelectedTab(model: UiDataModel): MutableIntState {
+    val selected = rememberSaveable { mutableIntStateOf(model.selectedTab.ordinal) }
+    DisposableEffect(Unit) {
+        val listener = TabListener { selected.intValue = it.ordinal }
+        model.addTabListener(listener)
+        selected.intValue = model.selectedTab.ordinal
+        onDispose { model.removeTabListener(listener) }
+    }
+    return selected
 }

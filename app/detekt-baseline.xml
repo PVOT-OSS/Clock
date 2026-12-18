@@ -5,11 +5,8 @@
     <ID>CompositionLocalAllowlist:TabActionSlot.kt:val LocalTabActionSlot = staticCompositionLocalOf { TabActionSlot() }</ID>
     <ID>CyclomaticComplexMethod:BedtimeViewModel.kt:BedtimeViewModel$fun onEvent</ID>
     <ID>CyclomaticComplexMethod:HandleUris.kt:HandleUris$private fun handle</ID>
-    <ID>CyclomaticComplexMethod:SleepDial.kt:@Composable fun SleepDial</ID>
     <ID>CyclomaticComplexMethod:TimerViewModel.kt:TimerViewModel$fun onEvent</ID>
     <ID>LongMethod:ScreensaverSettingsScreen.kt:@Composable private fun ScreensaverSettingsBody</ID>
-    <ID>LongMethod:SleepDial.kt:@Composable fun SleepDial</ID>
-    <ID>LongMethod:SleepDial.kt:@Composable private fun DialCanvas</ID>
     <ID>MagicNumber:AlarmDates.kt:AlarmDates$1000</ID>
     <ID>MagicNumber:AlarmGroups.kt:AlarmGroups$3</ID>
     <ID>MagicNumber:AlarmReliability.kt:AlarmReliability$4</ID>
@@ -54,7 +51,7 @@
     <ID>ModifierMissing:TimerTabletop.kt:@Composable fun TimerTabletop</ID>
     <ID>ModifierMissing:WeekdayButtons.kt:@Composable fun WeekdayButtons</ID>
     <ID>ModifierWithoutDefault:AlarmRinging.kt:modifier: Modifier</ID>
-    <ID>ModifierWithoutDefault:SleepDial.kt:modifier: Modifier</ID>
+    <ID>ModifierWithoutDefault:SleepDialCanvas.kt:modifier: Modifier</ID>
     <ID>ModifierWithoutDefault:TimerPresets.kt:modifier: Modifier</ID>
     <ID>ParameterNaming:AlarmList.kt:onScrolled: () -&gt; Unit</ID>
     <ID>ParameterNaming:StopwatchScreen.kt:onShowSaved: (() -&gt; Unit)?</ID>

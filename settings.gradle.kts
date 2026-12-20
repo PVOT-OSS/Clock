@@ -22,7 +22,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Clock"
+rootProject.name = "PvotClock"
 
 include(":app")
 

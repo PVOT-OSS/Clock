@@ -18,11 +18,14 @@ package org.prauga.clock.data;
 
 import static android.app.AlarmManager.ELAPSED_REALTIME_WAKEUP;
 import static android.text.format.DateUtils.MINUTE_IN_MILLIS;
+import static android.text.format.DateUtils.SECOND_IN_MILLIS;
+import static org.prauga.clock.Utils.now;
 import static org.prauga.clock.data.Timer.State.EXPIRED;
 import static org.prauga.clock.data.Timer.State.RESET;
 
 import android.annotation.SuppressLint;
 import android.app.AlarmManager;
+import android.app.ForegroundServiceStartNotAllowedException;
 import android.app.Notification;
 import android.app.PendingIntent;
 import android.app.Service;
@@ -33,6 +36,9 @@ import android.content.IntentFilter;
 import android.content.SharedPreferences;
 import android.content.SharedPreferences.OnSharedPreferenceChangeListener;
 import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
+import android.os.SystemClock;
 import android.util.ArraySet;
 
 import androidx.annotation.StringRes;
@@ -61,6 +67,13 @@ final class TimerModel {
      * threshold are considered missed.
      */
     private static final long MISSED_THRESHOLD = -MINUTE_IN_MILLIS;
+
+    // AlarmManager delays app alarms due sooner than this (min_futurity) to this far from now.
+    private static final long ALARM_MIN_FUTURITY = 5 * SECOND_IN_MILLIS;
+
+    private static final Object EXPIRE_TOKEN = new Object();
+
+    private final Handler mHandler = new Handler(Looper.getMainLooper());
 
     private final Context mContext;
 
@@ -692,6 +705,23 @@ final class TimerModel {
                     PendingIntent.FLAG_ONE_SHOT | PendingIntent.FLAG_UPDATE_CURRENT |
                             PendingIntent.FLAG_IMMUTABLE);
             schedulePendingIntent(mAlarmManager, nextExpiringTimer.getExpirationTime(), pi);
+        }
+
+        mHandler.removeCallbacksAndMessages(EXPIRE_TOKEN);
+        if (nextExpiringTimer != null) {
+            final long untilExpiry = nextExpiringTimer.getExpirationTime() - now();
+            if (untilExpiry < ALARM_MIN_FUTURITY) {
+                mHandler.postAtTime(() -> startExpiry(intent), EXPIRE_TOKEN,
+                        SystemClock.uptimeMillis() + Math.max(0, untilExpiry));
+            }
+        }
+    }
+
+    private void startExpiry(Intent intent) {
+        try {
+            mContext.startForegroundService(intent);
+        } catch (ForegroundServiceStartNotAllowedException e) {
+            LogUtils.i("Timer expiry left to AlarmManager: %s", e.getMessage());
         }
     }
 

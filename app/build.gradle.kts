@@ -24,6 +24,8 @@ val versionPatch = rootProject.extra["versionPatch"] as Int
 val computedVersionCode = rootProject.extra["computedVersionCode"] as Int
 val computedVersionName = rootProject.extra["computedVersionName"] as String
 
+base { archivesName = "PvotClock-v$computedVersionName" }
+
 android {
     namespace = "org.prauga.clock"
     compileSdk { version = release(37) { minorApiLevel = 1 } }

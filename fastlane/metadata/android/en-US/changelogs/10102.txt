@@ -1,0 +1,5 @@
+# What's changed
+- Timers shorter than five seconds ring on time
+- The sound picker follows the light theme
+- The digital widget is readable on light backgrounds
+- Alarm labels and sounds are no longer written to the system log

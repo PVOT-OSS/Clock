@@ -71,7 +71,7 @@ spotless {
 ext {
     val versionMajor = 1
     val versionMinor = 1
-    val versionPatch = 1
+    val versionPatch = 2
 
     set("versionMajor", versionMajor)
     set("versionMinor", versionMinor)

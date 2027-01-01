@@ -12,7 +12,7 @@ import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import androidx.core.app.NotificationCompat
-import androidx.core.app.NotificationManagerCompat
+import org.prauga.clock.NotificationUtils
 import org.prauga.clock.R
 import org.prauga.clock.provider.AlarmInstance
 
@@ -92,9 +92,6 @@ object Sunrise {
                 .setFullScreenIntent(activity, true)
                 .setTimeoutAfter(alarmTime - System.currentTimeMillis())
                 .build()
-        val manager = NotificationManagerCompat.from(context)
-        if (manager.areNotificationsEnabled()) {
-            @Suppress("MissingPermission") manager.notify(NOTIFICATION_ID, notification)
-        }
+        NotificationUtils.notify(context, NOTIFICATION_ID, notification)
     }
 }

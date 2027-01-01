@@ -44,6 +44,7 @@ import android.util.ArraySet;
 import androidx.annotation.StringRes;
 import androidx.core.app.NotificationManagerCompat;
 
+import org.prauga.clock.NotificationUtils;
 import org.prauga.clock.AlarmAlertWakeLock;
 import org.prauga.clock.LogUtils;
 import org.prauga.clock.R;
@@ -786,7 +787,7 @@ final class TimerModel {
         final Notification notification =
                 mNotificationBuilder.build(mContext, mNotificationModel, unexpired);
         final int notificationId = mNotificationModel.getUnexpiredTimerNotificationId();
-        mNotificationManager.notify(notificationId, notification);
+        NotificationUtils.notify(mContext, notificationId, notification);
     }
 
     /**
@@ -810,7 +811,7 @@ final class TimerModel {
         final Notification notification = mNotificationBuilder.buildMissed(mContext,
                 mNotificationModel, missed);
         final int notificationId = mNotificationModel.getMissedTimerNotificationId();
-        mNotificationManager.notify(notificationId, notification);
+        NotificationUtils.notify(mContext, notificationId, notification);
     }
 
     /**

@@ -19,11 +19,16 @@ package org.prauga.clock;
 import static androidx.core.app.NotificationManagerCompat.IMPORTANCE_DEFAULT;
 import static androidx.core.app.NotificationManagerCompat.IMPORTANCE_HIGH;
 
+import android.Manifest;
+import android.app.Notification;
 import android.app.NotificationChannel;
 import android.content.Context;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.util.ArraySet;
 
 import androidx.core.app.NotificationManagerCompat;
+import androidx.core.content.ContextCompat;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -100,6 +105,20 @@ public class NotificationUtils {
                 IMPORTANCE_DEFAULT,
                 0
         });
+    }
+
+    /** Posts a notification only when notification permission and notifications are enabled. */
+    public static void notify(Context context, int id, Notification notification) {
+        if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) {
+            return;
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && ContextCompat.checkSelfPermission(context,
+                        Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        NotificationManagerCompat.from(context).notify(id, notification);
     }
 
     public static void createChannel(Context context, String id) {

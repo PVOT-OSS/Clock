@@ -26,6 +26,8 @@ import android.content.SharedPreferences;
 import androidx.annotation.VisibleForTesting;
 import androidx.core.app.NotificationManagerCompat;
 
+import org.prauga.clock.NotificationUtils;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -229,7 +231,7 @@ final class StopwatchModel {
         // Otherwise build and post a notification reflecting the latest stopwatch state.
         final Notification notification =
                 mNotificationBuilder.build(mContext, mNotificationModel, stopwatch);
-        mNotificationManager.notify(mNotificationModel.getStopwatchNotificationId(), notification);
+        NotificationUtils.notify(mContext, mNotificationModel.getStopwatchNotificationId(), notification);
     }
 
     private List<Lap> getMutableLaps() {

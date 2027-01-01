@@ -13,9 +13,9 @@ import android.content.Context
 import android.content.Intent
 import android.text.format.DateFormat
 import androidx.core.app.NotificationCompat
-import androidx.core.app.NotificationManagerCompat
 import java.util.Calendar
 import org.prauga.clock.DeskClock
+import org.prauga.clock.NotificationUtils
 import org.prauga.clock.R
 import org.prauga.clock.provider.Alarm
 
@@ -147,7 +147,6 @@ object BedtimeScheduler {
                 set(Calendar.HOUR_OF_DAY, settings.hour)
                 set(Calendar.MINUTE, settings.minute)
             }
-        val manager = NotificationManagerCompat.from(context)
         context
             .getSystemService(NotificationManager::class.java)
             .createNotificationChannel(
@@ -180,9 +179,7 @@ object BedtimeScheduler {
                 .setContentIntent(open)
                 .setAutoCancel(true)
                 .build()
-        if (manager.areNotificationsEnabled()) {
-            @Suppress("MissingPermission") manager.notify(NOTIFICATION_ID, notification)
-        }
+        NotificationUtils.notify(context, NOTIFICATION_ID, notification)
     }
 
     internal fun isReminder(intent: Intent) = intent.action == ACTION_REMINDER

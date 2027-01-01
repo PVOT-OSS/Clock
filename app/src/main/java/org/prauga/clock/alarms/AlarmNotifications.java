@@ -136,7 +136,7 @@ public final class AlarmNotifications {
         NotificationManagerCompat nm = NotificationManagerCompat.from(context);
         NotificationUtils.createChannel(context, ALARM_UPCOMING_NOTIFICATION_CHANNEL_ID);
         final Notification notification = builder.build();
-        nm.notify(id, notification);
+        NotificationUtils.notify(context, id, notification);
         updateUpcomingAlarmGroupNotification(context, -1, notification);
     }
 
@@ -217,7 +217,7 @@ public final class AlarmNotifications {
                     .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                     .setLocalOnly(true)
                     .build();
-            nm.notify(ALARM_GROUP_NOTIFICATION_ID, summary);
+            NotificationUtils.notify(context, ALARM_GROUP_NOTIFICATION_ID, summary);
         }
     }
 
@@ -247,7 +247,7 @@ public final class AlarmNotifications {
                     .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                     .setLocalOnly(true)
                     .build();
-            nm.notify(ALARM_GROUP_MISSED_NOTIFICATION_ID, summary);
+            NotificationUtils.notify(context, ALARM_GROUP_MISSED_NOTIFICATION_ID, summary);
         }
     }
 
@@ -288,7 +288,7 @@ public final class AlarmNotifications {
         NotificationManagerCompat nm = NotificationManagerCompat.from(context);
         NotificationUtils.createChannel(context, ALARM_SNOOZE_NOTIFICATION_CHANNEL_ID);
         final Notification notification = builder.build();
-        nm.notify(id, notification);
+        NotificationUtils.notify(context, id, notification);
         updateUpcomingAlarmGroupNotification(context, -1, notification);
     }
 
@@ -334,7 +334,7 @@ public final class AlarmNotifications {
         NotificationManagerCompat nm = NotificationManagerCompat.from(context);
         NotificationUtils.createChannel(context, ALARM_MISSED_NOTIFICATION_CHANNEL_ID);
         final Notification notification = builder.build();
-        nm.notify(id, notification);
+        NotificationUtils.notify(context, id, notification);
         updateMissedAlarmGroupNotification(context, -1, notification);
     }
 

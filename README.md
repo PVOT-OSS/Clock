@@ -5,16 +5,17 @@ SPDX-License-Identifier: Apache-2.0
 
 # Clock
 
-<img src="fastlane/metadata/android/en-US/images/icon.png" width="96" alt="Clock icon" align="right"/>
+Clock is an open source alarm clock for Android, with timers, a stopwatch, world clocks and a
+bedtime routine. It has no ads, no tracking and no internet permission.
 
-Alarms, timers, a stopwatch, world clocks and a bedtime routine. No ads, no tracking, no internet
-permission.
+<a href="https://play.google.com/store/apps/details?id=org.prauga.clock"><img src="https://play.google.com/intl/en_us/badges/images/generic/en_badge_web_generic.png" alt="Get it on Google Play" height="80"></a>
+<a href="https://github.com/PVOT-OSS/Clock/releases"><img src="https://user-images.githubusercontent.com/69304392/148696068-0cfea65d-b18f-4685-82b5-329a330b1c0d.png" alt="Get it on GitHub" height="80"></a>
+<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/PVOT-OSS/Clock"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/b1c8ac6f2ab08497189721a788a5763e28ff64cd/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a>
 
-<p align="center">
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1.png" width="200" alt="World clocks"/>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" width="200" alt="Alarms"/>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" width="200" alt="Timers"/>
-  <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" width="200" alt="Bedtime"/>
+<p>
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2.png" alt="Alarms" width="230">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3.png" alt="Timers" width="230">
+<img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5.png" alt="Bedtime" width="230">
 </p>
 
 ## Features
@@ -39,22 +40,14 @@ permission.
 - Two panes on tablets, foldables and phones on their side
 - Light and dark themes
 
-## Download
-
-<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/PVOT-OSS/Clock"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/b1c8ac6f2ab08497189721a788a5763e28ff64cd/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="80"></a>
-<a href="https://github.com/PVOT-OSS/Clock/releases"><img src="https://user-images.githubusercontent.com/69304392/148696068-0cfea65d-b18f-4685-82b5-329a330b1c0d.png" alt="Get it on GitHub" height="80"></a>
-
 Requires Android 12 or newer.
 
 ## Privacy
 
-No accounts, no ads, no analytics and no internet permission. Your alarms and settings stay on
-your device. See the [Privacy Policy](PrivacyPolicy.md).
+Clock has no internet permission. Your alarms and settings stay on your phone. See the [privacy
+policy](PrivacyPolicy.md).
 
-## Building
-
-You need JDK 21 and the Android SDK (`ANDROID_HOME` set). [PvotLib](https://github.com/PVOT-OSS/PvotLib)
-comes from its Maven repository:
+## Build
 
 ```sh
 git clone https://github.com/PVOT-OSS/Clock
@@ -62,40 +55,47 @@ cd Clock
 ./gradlew assembleDebug
 ```
 
-To try changes to PvotLib, run `git submodule update --init`; the `PvotLib/` submodule is then built from
-source in place of the Maven release, and dependencyGuard is skipped.
+You need JDK 21 and the Android SDK.
 
-The APK is written to `app/build/outputs/apk/debug/`. Debug builds install alongside the release
-as `org.prauga.clock.dev`.
+## Chat
+
+You can chat with the community on [Discord](https://discord.gg/mkYWaJhV6U).
+
+## Reporting bugs
+
+Open an [issue](https://github.com/PVOT-OSS/Clock/issues) with:
+
+- Steps to reproduce it
+- What you did, and what happened
+- Clock version
+- Device / OS information
+
+Leave out anything private.
 
 ## Contributing
 
-Bug reports and pull requests are welcome on
-[GitHub](https://github.com/PVOT-OSS/Clock/issues). When reporting a bug, include the steps to
-reproduce it, the app version and your device and Android version.
-
-Sign off your commits (`git commit -s`, [DCO](https://developercertificate.org/)). Every file
-carries an SPDX header, checked by [REUSE](https://reuse.software/). CI also runs these on each pull
-request:
+Contributions welcome! Please see the [contributing guide](https://pvot-oss.github.io/contribute/guide/), and
+sign off your commits (`git commit -s`). Before you open a pull request, run:
 
 ```sh
 ./gradlew spotlessCheck detekt dependencyGuard :quality:konsist:test testDebugUnitTest lintDebug
 ```
 
-`./gradlew spotlessApply` fixes formatting. After a deliberate dependency change, run
-`./gradlew dependencyGuardBaseline` and commit the result. `detekt-baseline.xml` holds findings from
-before detekt was added: fix them and shorten it, never add to it.
-
 ## Credits
 
 - Forked from LineageOS's [DeskClock](https://github.com/LineageOS/android_packages_apps_DeskClock),
-  the Android Open Source Project clock.
-- Built on [PvotLib](https://github.com/PVOT-OSS/PvotLib), the PVOT design system.
-- [Tabler Icons](https://tabler.io/icons), MIT License.
+  the Android Open Source Project clock
+- [Tabler Icons](https://tabler.io/icons)
+
+## Contact
+
+Clock is developed and maintained by [Saalim Quadri](https://github.com/danascape).
 
 ## License
 
-Copyright (c) The Android Open Source Project, The LineageOS Project and Saalim Quadri.
+Copyright (c) The Android Open Source Project, The LineageOS Project and Saalim Quadri
 
-Licensed under the [Apache License 2.0](LICENSES/Apache-2.0.txt). Tabler Icons are under the
+Apache-2.0, see [LICENSES](LICENSES/Apache-2.0.txt). Tabler Icons are under the
 [MIT License](LICENSES/MIT.txt).
+
+Google Play and the Google Play logo are trademarks of Google LLC.
